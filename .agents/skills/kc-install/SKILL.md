@@ -18,7 +18,7 @@ All harnesses (Claude Code, Codex, OpenCode, pi) are supported by default; do no
 
    **Git preflight:** run `git --version`; if it fails, abort with "git is required to install KahnClaude." Then check the target is a git repo (`git -C <target> rev-parse --git-dir`). If not, offer to run `git init`; abort if the user declines.
 
-   **Layout preflight:** if `<target>/.claude/.kahnclaude` exists (v1 manifest), stop and tell the user to run `/kc-update <target>`, which migrates the layout first.
+   **Layout preflight:** if `<target>/.claude/.kahnclaude` exists (v1 manifest), stop and tell the user to run `/kc-update <target>` from this checkout, which migrates the layout first and installs `/kc-update` into the project.
 
 2. Get the current KahnClaude git commit hash by running `git rev-parse --verify HEAD^{commit}` in the KahnClaude source directory. This expands to the canonical (full 40-char) hash and validates it's a real commit. Save this for the manifest.
 
@@ -87,7 +87,7 @@ All harnesses (Claude Code, Codex, OpenCode, pi) are supported by default; do no
     {
       "version": 2,
       "layout": "agents",
-      "source": "<absolute-path-to-kahnclaude>",
+      "source": "https://github.com/Kahncode/kahnclaude.git",
       "commit": "<validated-git-commit-hash>",
       "installed_at": "<ISO-8601-timestamp>",
       "updated_at": "<ISO-8601-timestamp>",
@@ -100,6 +100,7 @@ All harnesses (Claude Code, Codex, OpenCode, pi) are supported by default; do no
 
     - `scaffold` is optional: written only when invoked by `/kc-create-project`; omit otherwise
     - `commit` is the canonical commit hash from step 2
+    - `source` is where `/kc-update` fetches KahnClaude from; keep the public repository URL unless the user installs from a fork
     - `installed_at` is when this manifest was first created
     - `updated_at` is set equal to `installed_at` at creation time; it will be updated by `/kc-update` and used for recovery if the commit hash becomes invalid
     - `projection` is the value reported by `link_skills.py` (a hook in `.claude/hooks/`), or `none` if the projection was skipped

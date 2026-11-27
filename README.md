@@ -19,7 +19,7 @@ You use it to **configure** projects, not to run them. Drop it into any existing
 /kc-install
 ```
 
-Non-destructive — only adds what's missing. Creates `AGENTS.md` (plus a one-line `CLAUDE.md` shim), `.agents/skills/`, and the Claude Code agents, hooks and settings under `.claude/`. Existing Claude-only installs migrate with `/kc-update` (see [Harness Support](#harness-support)).
+Non-destructive — only adds what's missing. Creates `AGENTS.md` (plus a one-line `CLAUDE.md` shim), `.agents/skills/`, and the Claude Code agents, hooks and settings under `.claude/`. Update later by running `/kc-update` inside the project (it fetches the latest KahnClaude from GitHub). Existing Claude-only installs migrate with `/kc-update` (see [Harness Support](#harness-support)).
 
 **B. Install global config once:**
 
@@ -198,7 +198,7 @@ Skills follow the [Agent Skills](https://agentskills.io) format: `.agents/skills
 - **`scope: project`** — distributed to target projects via `/kc-install`
 - **`scope: framework`** — KahnClaude management only, never distributed
 
-The `kc-` name prefix marks skills that manage KahnClaude itself (invoked as `/kc-<name>`); it does not imply scope. `kc-create-agent-skill` and `kc-fix-agent-skill` are `scope: project` so they are installed into projects too. The tables below are grouped by `scope`.
+The `kc-` name prefix marks skills that manage KahnClaude itself (invoked as `/kc-<name>`); it does not imply scope. `kc-create-agent-skill`, `kc-fix-agent-skill` and `kc-update` are `scope: project` so they are installed into projects too. The tables below are grouped by `scope`.
 
 ### Framework Skills (`scope: framework`)
 
@@ -207,7 +207,6 @@ The `kc-` name prefix marks skills that manage KahnClaude itself (invoked as `/k
 | `/kc-install`            | Install KahnClaude components into the current project                            |
 | `/kc-create-project`     | Create a new project (astro, nextjs, fastapi): init CLI, template overlay, targeted interview + install, AGENTS.md |
 | `/kc-install-global`     | Pick which global config, hooks, skills and agents to merge into `~/.claude/` (never overwrites) |
-| `/kc-update`             | Update installed components from the latest framework source; migrates Claude-only installs to the `.agents/` layout |
 | `/kc-import`             | Analyze a repo's agent components and selectively integrate into KahnClaude |
 | `/kc-harvest`            | Pull improvements back from a target project into KahnClaude (reverse of update) |
 | `/kc-generate-agents-md` | Auto-detect tech stack and generate AGENTS.md (+ CLAUDE.md shim); enhances an existing file |
@@ -218,6 +217,7 @@ The `kc-` name prefix marks skills that manage KahnClaude itself (invoked as `/k
 | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | `/kc-create-agent-skill` | Create a new skill (or slash command) or agent following framework conventions |
 | `/kc-fix-agent-skill`    | Debug a misbehaving agent or skill — session analysis + convention audit          |
+| `/kc-update`             | Run in the project: update its KahnClaude components from the public repo; migrates Claude-only installs to the `.agents/` layout |
 | `/review`                | Review current diff for bugs, security issues, and best practices                              |
 | `/commit`                | Generate a conventional commit message and commit staged changes                               |
 | `/worktree`              | Create a git worktree + branch for isolated task work                                          |
@@ -253,7 +253,7 @@ Instructions and skills live in files every supported harness reads. Claude-spec
 
 Claude Code does not read `.agents/skills/`, so the `link_skills.py` SessionStart hook projects it into `.claude/skills/` (a junction on Windows, a symlink elsewhere, a copy as fallback). The projection is gitignored and recreated every session. Claude-only frontmatter (`allowed-tools`, `argument-hint`, `$ARGUMENTS`) is ignored by other harnesses.
 
-**Migrating a Claude-only repo:** run `/kc-update <path>`. A v1 install (manifest at `.claude/.kahnclaude`) is migrated first, one commit per phase: `CLAUDE.md` becomes `AGENTS.md` plus the shim, `.claude/commands/` and `.claude/skills/` move into `.agents/skills/`, the projection is created, and the manifest becomes v2 at `.agents/.kahnclaude`. Skills KahnClaude ships are installed from KahnClaude's `.agents/skills` (an old locally modified copy is diffed first); your own skills and commands are moved unchanged (only `name:` is set when a command becomes a skill). Anything that is not a KahnClaude skill, including a renamed one, is treated as yours and never modified. `/kc-install` offers the same move for repos that already have `.claude/skills` or `.claude/commands`. KahnClaude slash commands are renamed from `/kc:name` to `/kc-name`.
+**Migrating a Claude-only repo:** run `/kc-update <path>` from a KahnClaude checkout (older installs do not have `/kc-update` yet; this run installs it). A v1 install (manifest at `.claude/.kahnclaude`) is migrated first, one commit per phase: `CLAUDE.md` becomes `AGENTS.md` plus the shim, `.claude/commands/` and `.claude/skills/` move into `.agents/skills/`, the projection is created, and the manifest becomes v2 at `.agents/.kahnclaude`. Skills KahnClaude ships are installed from KahnClaude's `.agents/skills` (an old locally modified copy is diffed first); your own skills and commands are moved unchanged (only `name:` is set when a command becomes a skill). Anything that is not a KahnClaude skill, including a renamed one, is treated as yours and never modified. `/kc-install` offers the same move for repos that already have `.claude/skills` or `.claude/commands`. KahnClaude slash commands are renamed from `/kc:name` to `/kc-name`.
 
 ---
 

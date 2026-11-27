@@ -65,4 +65,9 @@ inspiration/
 
 # Claude Code projection of .agents/skills (recreated by the link_skills.py SessionStart hook)
 .claude/skills
-.claude/skills.bak-*
+.claude/skills.*
+.claude/agents
+.claude/agents.*
+
+# Claude worktrees, built by claude itself, not to be committed
+.claude/worktrees/        
