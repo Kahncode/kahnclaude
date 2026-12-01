@@ -387,7 +387,7 @@ Installed once at `@~/.claude/CLAUDE.md`. Applies security rules and coding stan
 
 ### `@global/settings.json`
 
-Installed once at `@~/.claude/settings.json`. Wires up global hooks and configures the status line. Merged with existing settings — top-level keys like `statusLine` are added only if absent.
+Installed once at `@~/.claude/settings.json`. Wires up global hooks, configures the status line, and ships an `autoMode` block that describes a solo developer machine to the auto mode classifier (trust boundary, prod heuristics, sensitive data, localhost dev services). Merged with existing settings — top-level keys like `statusLine` are added only if absent; `autoMode` entries are appended if missing, after `/kc-install-global` asks for your GitHub owner and workspace path to fill the `<GITHUB_OWNER>` and `<WORKSPACE_PATH>` placeholders.
 
 ### `@global/statusline.py`
 

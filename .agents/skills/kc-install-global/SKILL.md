@@ -14,6 +14,7 @@ Install or merge the parts of KahnClaude the user picks (global config, hooks, s
    - **Global instructions**: merge `@global/CLAUDE.md` sections into `~/.claude/CLAUDE.md`
    - **Permissions**: the `permissions` deny/ask/allow rules from `@global/settings.json`
    - **Status line**: `global/statusline.py` plus the `statusLine` key
+   - **Auto mode context**: the `autoMode` block (classifier `allow` rules and `environment` description of a solo developer machine)
    - **Hooks**: list each hook wired in `@global/settings.json` (currently `notify.py`, desktop notifications; `block-write-outside-repo.py`, ask before writes outside the project) and let the user pick individually
    - **Skills**: all `scope: project` skills, or a picked subset
    - **Agents**: by subfolder group (`core/`, stack groups); recommend only broadly useful ones, leave stack-specific agents to per-project installs
@@ -22,7 +23,7 @@ Install or merge the parts of KahnClaude the user picks (global config, hooks, s
 
 3. **Global instructions** (if picked): if `~/.claude/CLAUDE.md` does not exist, copy `@global/CLAUDE.md`; otherwise identify sections (separated by `---`) and append the missing ones. Never overwrite existing sections.
 
-4. **Settings** (if permissions, status line or hooks were picked): back up `~/.claude/settings.json` to `settings.json.bak-kc` (create the file if absent), then deep-merge only the picked parts of `@global/settings.json`: the `permissions` entries not already present; the `statusLine` key if absent; for each picked hook, its `hooks` entry if no entry already references that script. `block-write-outside-repo.py` installed globally makes project copies step aside, so it runs once. Never remove existing entries, except:
+4. **Settings** (if permissions, status line, auto mode context or hooks were picked): back up `~/.claude/settings.json` to `settings.json.bak-kc` (create the file if absent), then deep-merge only the picked parts of `@global/settings.json`: the `permissions` entries not already present; the `statusLine` key if absent; the `autoMode` `allow` and `environment` entries not already present (for `environment`, skip a template line whose `**Label**:` prefix an existing line already uses), after asking the user for the values of the `<GITHUB_OWNER>` (trusted GitHub user or org) and `<WORKSPACE_PATH>` (folder holding their repositories) placeholders and substituting them; for each picked hook, its `hooks` entry if no entry already references that script. `block-write-outside-repo.py` installed globally makes project copies step aside, so it runs once. Never remove existing entries, except:
    - **Retired hooks:** if `~/.claude/settings.json` wires `after-edit.py`, `block-dangerous-commands.py`, `block-secrets.py`, `check-branch.py`, `check-env-sync.py`, `lint-on-stop.py` or `verify-no-secrets.py` (KahnClaude no longer ships them), offer to remove those entries.
    - **Old paths:** older global installs pointed hooks at `$CLAUDE_PROJECT_DIR/.claude/hooks/`, which breaks in projects without KahnClaude: offer to repoint them to `~/.claude/hooks/`.
 
