@@ -17,7 +17,7 @@ docs/
 ├── as-built/       what the code does today
 │   ├── README.md     system overview and component map
 │   └── <part>.md     how it works, and why it was built that way
-├── adr/            NNNN-slug.md, decisions that are hard to reverse
+├── adr/            YYYY-MM-DD-slug.md, decisions that are hard to reverse
 ├── brand/          identity and voice, when the project has a brand
 ├── design/         UI rules and components, when it has a UI
 ├── guides/         how to work on it and run it: testing, deploying, naming

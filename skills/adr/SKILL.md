@@ -28,13 +28,15 @@ partner's latency contract), and alternatives rejected for non-obvious reasons.
 
 ## 2. Check existing ADRs
 
-Read `docs/adr/`. If this decision contradicts one, tell the user: "Contradicts ADR-0007 (event-sourced orders),
-worth reopening because ...". Replace it only when the user agrees: the new ADR supersedes the old one.
+Read `docs/adr/`. If this decision contradicts one, tell the user: "Contradicts ADR 2026-03-14 (event-sourced
+orders), worth reopening because ...". Replace it only when the user agrees: the new ADR supersedes the old one.
 
 ## 3. Write
 
-Path: `docs/adr/NNNN-slug.md`. Number = highest existing + 1, four digits; slug = short kebab-case title. Create
-`docs/adr/` only for the first ADR.
+Path: `docs/adr/YYYY-MM-DD-slug.md`: the day the decision was made, then a short kebab-case title. An old decision
+recorded late keeps its own date. The file name is the ADR's identity, with no sequence number: branches worked on in
+parallel would pick the same one. A repository that already numbers its ADRs keeps its scheme. Create `docs/adr/` only
+for the first ADR.
 
 ```md
 # {Short title of the decision}
@@ -44,15 +46,15 @@ Path: `docs/adr/NNNN-slug.md`. Number = highest existing + 1, four digits; slug 
 
 That is a complete ADR. Add only what earns its place:
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`), once decisions get revisited.
+- **Status** frontmatter (`proposed | accepted | deprecated | superseded by <file name>`), once decisions get revisited.
 - **Considered Options**: when the rejected alternatives are worth remembering.
 - **Consequences**: when downstream effects are not obvious.
 
-Superseding: write the new ADR, then set the old one's status to `superseded by ADR-NNNN`. Never rewrite or delete
+Superseding: write the new ADR, then set the old one's status to `superseded by <file name>`. Never rewrite or delete
 the old one's content; it is the history.
 
 ## 4. Link
 
 Add a one-line link beside what the decision explains: the `docs/spec/<area>.md` page for a product or scope
 decision, the `docs/as-built/<part>.md` page for how the code is built ("Why: see
-[ADR-0003](../adr/0003-postgres-for-orders.md)"). Report the path. Do not commit.
+[Postgres for orders](../adr/2026-03-14-postgres-for-orders.md)"). Report the path. Do not commit.
