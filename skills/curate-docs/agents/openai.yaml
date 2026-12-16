@@ -1,0 +1,3 @@
+interface:
+  display_name: "Curate Docs"
+  short_description: "Tidy docs and agent files into the standard layout"

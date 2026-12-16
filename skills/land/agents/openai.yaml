@@ -1,0 +1,5 @@
+interface:
+  display_name: "Land"
+  short_description: "Commit, PR, CI and squash-merge"
+policy:
+  allow_implicit_invocation: false

@@ -19,7 +19,7 @@
 <!-- GUIDE: Brief introduction to the project
 Format: 1-2 sentences describing what the project is, who owns it, and its primary purpose
 Example: "Backend API for the customer portal. Built in Node.js + Express. Maintained by the platform team."
-MANDATORY: Include a link to docs/ARCHITECTURE.md below -->
+MANDATORY: Include a link to docs/README.md below -->
 
 **Project:** [Project Name]
 
@@ -27,7 +27,7 @@ MANDATORY: Include a link to docs/ARCHITECTURE.md below -->
 
 **Primary Stack:** [Language/Framework]
 
-**Documentation:** [See docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — maintained with the `document` and `learn` skills: system overview, component map, and tech choices.
+**Documentation:** [See docs/README.md](docs/README.md): the spec, what is built (kept by the `document` and `learn` skills) and the guides.
 
 ---
 
@@ -45,7 +45,7 @@ project/
 │   ├── utils/         - Helper functions
 │   └── tests/         - Unit and integration tests
 ├── .claude/           - Claude Code configuration
-├── docs/              - Architecture docs (maintained by the document skill)
+├── docs/              - Spec, as-built docs and guides
 ├── config/            - Environment and build configs
 └── README.md          - Getting started guide
 -->
@@ -194,7 +194,7 @@ Always include: passwords, API keys, tokens, .env files, credentials -->
 - NEVER commit passwords, API keys, tokens, or secrets
 - NEVER commit `.env` files — always verify `.env` is in `.gitignore`
 - Before ANY commit: verify no secrets are staged
-- Use `security-check` agent to scan for exposed secrets
+- Use the `security-audit` skill for security reviews
 
 ### 1. Ask Before Deploying
 
@@ -237,7 +237,7 @@ Commit messages and PR titles follow [Conventional Commits](https://www.conventi
 Format: Two sections: "ALWAYS DO" (positive actions) and "NEVER DO" (prohibitions); placed at the end of Critical Rules
 Examples:
   ALWAYS DO:
-    - Use the learn skill to keep docs/ARCHITECTURE.md in sync
+    - Use the learn skill to keep docs/as-built/ in sync
     - Ask before refactoring more than 50 lines
     - Suggest performance optimizations with metrics
   NEVER DO:
@@ -248,7 +248,7 @@ Examples:
 
 ### ALWAYS DO
 
-- Use the `learn` skill to keep `docs/ARCHITECTURE.md` in sync with significant changes
+- Use the `learn` skill to keep `docs/as-built/` in sync with significant changes
 - Ask before refactoring more than 50 lines at once
 - Run the full test suite before committing
 - Check project structure and patterns BEFORE suggesting changes

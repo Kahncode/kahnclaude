@@ -1,46 +1,44 @@
 ---
 name: learn
-description: Update project documentation from new knowledge. Accepts a git SHA, SHA range, a plain-text fact or decision, or no args to auto-detect from staged/unstaged/last commit.
-argument-hint: [sha | sha1..sha2 | message]
+description: Update project documentation from new knowledge. Accepts a git SHA, SHA range, a plain-text fact or decision, or no args to auto-detect from staged, unstaged or last commit. With an output path it runs unattended and writes a PR title and summary.
+argument-hint: "[sha | sha1..sha2 | message] [out=<path>.json] [unattended] [commit]"
 ---
 
 # Learn
 
-Update project documentation based on what changed or what was learned.
+Update project documentation from what changed or was learned.
 
 **Source:** $ARGUMENTS
 
-## Source Resolution
+## Mode
 
-Resolve the source in this priority order:
+- **Interactive** (default): confirm significant writes with the user.
+- **Unattended** (an output path or `unattended` given): ask nothing and write. When a fact conflicts with the docs,
+  keep what the code shows and say so in the report. Commit only with `commit`.
 
-### 1. Git SHA or range — `/learn <sha>` or `/learn <sha1>..<sha2>`
+## Source
 
-If `$ARGUMENTS` looks like a commit SHA (7–40 hex chars) or a `sha1..sha2` range:
-- Run `git show <sha>` or `git log --patch <sha1>..<sha2>` to get the diff
-- Include the SHA(s) in any Decisions log entries
-
-### 2. Plain-text fact or decision — `/learn <message>`
-
-If `$ARGUMENTS` is a human-readable statement (not a SHA):
-- Treat it as a fact or decision to incorporate into docs
-- If it conflicts with existing documentation, surface the conflict and ask the user to resolve it before writing
-
-### 3. No arguments — Auto-detect
-
-Check in order:
-1. **Staged changes** — `git diff --cached`: if any exist, use those
-2. **Unstaged changes** — `git diff`: if any exist, use those
-3. **Last commit** — `git log -1 --patch`: fallback if the working tree is clean
+1. **A commit SHA, ref or range**: `git show <sha>` or `git log --patch <range>`.
+2. **A plain-text fact or decision**: incorporate it. Interactive: surface a conflict with the docs before writing.
+3. **Nothing**: the staged diff, else the unstaged diff, else the last commit.
 
 ## Behavior
 
-After resolving the source:
-
-1. Identify which parts of the codebase changed or which facts are new. Scan commit messages for decision-worthy changes (non-trivial refactors, tech choices, removals).
-2. Determine which documentation files are affected: `AGENTS.md`, `docs/*.md`, and always `README.md` (written for humans) when the change affects features, setup, usage, components or structure. Auto-memory is not a substitute for these files.
-3. Show the user the planned updates. **Ask for confirmation before significant changes** (more than a few lines).
-4. Call the Skill tool with `document`, passing `update: ` followed by the confirmed plan: the facts or decisions, the SHA(s) when the source is a commit, and the files to touch. The `document` skill owns the documentation rules (Decisions format, README section, line limits) and does the writing.
+1. Identify what changed or is new, commit messages included.
+2. Pick the docs: `docs/as-built/` for what the code now does and why it was built so; `docs/spec/` only when the
+   user's decision changes what the product should do; `docs/guides/` for procedures; `AGENTS.md` for rules and
+   commands; `README.md` when features, setup, usage or structure change. Auto-memory is not a substitute.
+3. Interactive: show the planned updates and ask before significant ones.
+4. Call the Skill tool with `document`, passing `update: ` and the plan: the facts, the SHA(s), the files to touch.
+   It owns the writing rules.
 5. Relay its report.
 
-Handle documentation updates here even if other work (code fixes, memory saves) was also requested in the same message.
+## Output
+
+With an output path, then write this JSON there, two string fields only:
+
+```json
+{"pr_title": "feat(api): add rate limiting", "pr_summary": "What changed, why, and what a reviewer should check."}
+```
+
+The title is a Conventional Commits subject for the whole change, never an issue id.

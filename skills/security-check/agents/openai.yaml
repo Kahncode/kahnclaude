@@ -1,3 +1,0 @@
-interface:
-  display_name: "Security Check"
-  short_description: "Scan for secrets and unsafe patterns"

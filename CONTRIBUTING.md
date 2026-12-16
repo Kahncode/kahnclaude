@@ -17,7 +17,7 @@ Use GitHub Issues. Include:
 
 1. Create a branch from `main` (`git checkout -b feat/your-change`)
 2. Make your changes
-3. Run `/review` in Claude Code on every file you changed
+3. Run `/code-review` in Claude Code on every file you changed
 4. Syntax-check Python and validate the plugin: `python -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .`
 5. Try it live: `claude --plugin-dir .` loads this checkout as the plugin
 6. Commit with conventional format: `feat(skills): add review skill`
@@ -46,7 +46,7 @@ Use GitHub Issues. Include:
 - Python strict typing for all hook scripts. NO BASH OR DOS.
 - No file > 300 lines, no function > 50 lines
 - Hooks use stdlib only unless dependency is clearly documented
-- Run `/review` before committing
+- Run `/code-review` before committing
 - Use `@path/to/file` syntax for absolute file path references in `.md` files (e.g. `@src/main.py`); relative or fuzzy references (e.g. `file.ext`) are fine as-is
 - See `AGENTS.md` for the full standards
 
@@ -87,8 +87,8 @@ Instructions in imperative form. The user's argument, if any, follows the skill 
 - Add every plugin skill to the `skills` array of `.claude-plugin/plugin.json`: only listed skills ship
 - Bundled files (scripts, assets, references) live inside the skill folder and are referenced relative to it. Never reach into another skill's folder. No symlinks: Codex drops them on install
 - To run another skill, write "Call the Skill tool with `<skill>`" (bare name). Use `/kahnclaude:<skill>` only in text for the user, and "tell the user to run `/kahnclaude:<skill>`" when the target is user-invoked
-- `context: fork` runs the skill in an isolated subagent in Claude Code (other harnesses ignore it and run inline). Use it for read-heavy work whose conclusion is all the user needs (`review`, `document`); never for skills that ask the user questions or confirm before writing
-- **Naming:** kebab-case, start with an action verb for workflows (`review`, `commit`, `refactor`)
+- `context: fork` runs the skill in an isolated subagent in Claude Code (other harnesses ignore it and run inline). Use it for read-heavy work whose conclusion is all the user needs (`test`, `document`); never for skills that ask the user questions or confirm before writing
+- **Naming:** kebab-case, start with an action verb for workflows (`land`, `commit`, `explain`)
 - **Description limit:** must not exceed 400 characters
 - **After adding:** update `README.md` (component listing) and this file if you introduced new conventions
 

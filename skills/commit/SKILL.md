@@ -36,13 +36,16 @@ Before anything else:
 1. Use **conventional commit** format: `type(scope): description`
    - Types: feat, fix, docs, style, refactor, test, chore, perf
    - Scope: optional, identifies the area changed
-2. Description: concise, max 72 characters, imperative mood
-3. If changes span multiple unrelated concerns: suggest splitting into multiple commits
-4. NEVER commit `.env` or secret files — abort and warn if found staged
+2. Subject: concise, max 72 characters, imperative mood
+3. Body: beyond a trivial one-file change, add a blank line and 3 to 8 short bullets written from the staged diff: what
+   changed and where, why when it isn't obvious, and any decision or deviation from the plan. One bullet per line.
+4. If changes span multiple unrelated concerns: suggest splitting into multiple commits
+5. NEVER commit `.env` or secret files — abort and warn if found staged
 
 ### If message provided
 
-Use `$ARGUMENTS` as the commit message (still apply conventional format if it fits).
+Use `$ARGUMENTS` as the **subject** (still apply conventional format if it fits). Still write the body from the staged
+diff, unless the argument already holds one.
 
 ### If no message provided
 
@@ -59,6 +62,9 @@ If the commit fails because of git hooks:
    - Diagnose each failure and fix the affected files, except secret findings: never edit around those, report them
    - **Do NOT stage the fixes**
    - **Stop** and report which hooks failed, what was fixed and which files changed; ask the user to review, stage and re-run `/commit`
+
+In an unattended session (nobody can answer), fix the failures, stage the fixes and commit again instead of stopping;
+secret findings still stop it.
 
 Never bypass hooks with `--no-verify`.
 

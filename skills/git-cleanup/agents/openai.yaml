@@ -1,0 +1,5 @@
+interface:
+  display_name: "Git Cleanup"
+  short_description: "Remove done worktrees and branches"
+policy:
+  allow_implicit_invocation: false

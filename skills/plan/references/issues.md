@@ -1,0 +1,61 @@
+# Issues for fact
+
+The factory starts open issues labeled `fact:ready`, so the body and labels are what a run reads.
+
+## Labels
+
+- One state: `fact:idea` (not planned yet, never runs), `fact:planned` (not approved), `fact:ready` (may run).
+- `fact:needs-human`: holds the issue. The factory sets it and only a person removes it; add it only when agreed.
+- One `type:feature`, `type:bug`, `type:chore` or `type:incident`, and one `complexity:trivial`, `complexity:standard`
+  or `complexity:complex`, on anything that runs.
+- `type:epic`: parents that hold a plan. For people; fact ignores it.
+- Optional `priority:urgent`, `high`, `medium`, `low`. None means medium.
+
+## Body
+
+Sections in this order:
+
+- `## Goal`
+- `## Read first`: exact files and spec sections.
+- `## Do`: numbered in build order, stable foundation first, each step leaving the repository green.
+- `## Approved mockup`, when one applies: the file and, per `data-approved` element, the literal HTML in a fenced
+  block. Never a description in its place. The plan's last task deletes the mockup.
+- `## Out of scope`
+- `## Acceptance criteria`: a `- [ ]` list, each item confirmable by a test, a `file:line` or a command.
+
+The body is the spec of the task: edit it when the plan changes, rather than commenting.
+
+## Sizing
+
+The scarce thing is agent time and context. Every task costs a run (about 30 minutes for `standard`, one to two hours
+for `complex`) plus CI and a wait for its blockers. File as few tasks as the work allows, as parallel as it allows,
+none larger than one agent can hold.
+
+- `trivial`: minutes, a few files. `standard`: one concern. `complex`: one coherent area built end to end.
+- Pack what shares context. Never split only for a cleaner history.
+- Split independent parts that are each worth a run, parts needing different context, parts waiting on a person or a
+  risky decision, and a small foundation others need first.
+- Too large: more than about eight "Read first" entries, two unrelated packages, three spec sections or twelve
+  criteria.
+- Each task ends green with its tests in the same PR, doable from its body, the project instructions and "Read first".
+
+## Dependencies
+
+- Add one only when a task cannot be done before the other has merged. Touching the same files is not a dependency.
+- At most three runs in sequence. Give the start of the longest chain `priority:high`.
+- Keep what may wait on a person off the critical path.
+- No parent by default. A parent is made only after asking, and whether it goes out `fact:planned` or `fact:ready`; its
+  sub-issues run only once it is ready. A parent with its own work also has a work type, a complexity and criteria.
+
+Leaf issues the user approved are created `fact:ready`. Never mark a parent `fact:ready` yourself.
+
+## Commands
+
+- Create: `gh issue create --title "..." --body-file <file> --label fact:ready --label type:feature --label complexity:standard`
+- Sub-issue: `gh issue create --parent <parent> ...` or `gh issue edit <parent> --add-sub-issue <child>`
+- Blocked by: `gh api --method POST repos/{owner}/{repo}/issues/<n>/dependencies/blocked_by -F issue_id=<id>`, the id
+  from `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`. If it fails, write `Depends on #<n>` in the body.
+- Status, only where the repository has statuses: Backlog with `fact:planned`, Todo with `fact:ready`; never move an
+  issue already further along. List them with
+  `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){planningStatuses(first:20){nodes{id name}}}}'`
+  and set one with the `setIssueStatus` mutation.
