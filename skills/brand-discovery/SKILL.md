@@ -1,6 +1,6 @@
 ---
 name: brand-discovery
-description: Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and projective techniques, persisting answers to disk and producing a master brandbook (90_SYNTHESIS.md). Use when creating or repositioning a brand, briefing designers or writers, or making implicit founder knowledge explicit.
+description: Structured, resumable brand identity interview (purpose, positioning, audience, personality, voice, narrative, founder tension) that saves answers to disk and produces a brandbook. Use when creating or repositioning a brand, briefing designers or writers, or making founder knowledge explicit.
 metadata:
   origin: ECC, https://github.com/affaan-m/ECC (MIT, see LICENSE)
 ---

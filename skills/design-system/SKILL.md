@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: "Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an interactive HTML preview, score the UI across 10 dimensions, and flag AI-slop patterns. Use when starting a design system, auditing visual consistency before a redesign, or reviewing a PR that touches styling."
+description: Generate a design system from a codebase or audit its visual consistency. Writes rules and one HTML preview, scores the UI and flags AI-slop patterns. Use when starting a design system, before a redesign, or reviewing a styling change.
 metadata:
   origin: ECC, https://github.com/affaan-m/ECC (MIT, see LICENSE)
 ---
