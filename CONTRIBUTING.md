@@ -88,7 +88,7 @@ Instructions in imperative form. The user's argument, if any, follows the skill 
 - Bundled files (scripts, assets, references) live inside the skill folder and are referenced relative to it. Never reach into another skill's folder. No symlinks: Codex drops them on install
 - To run another skill, write "Call the Skill tool with `<skill>`" (bare name). Use `/kahnclaude:<skill>` only in text for the user, and "tell the user to run `/kahnclaude:<skill>`" when the target is user-invoked
 - `context: fork` runs the skill in an isolated subagent in Claude Code (other harnesses ignore it and run inline). Use it for read-heavy work whose conclusion is all the user needs (`test`, `document`); never for skills that ask the user questions or confirm before writing
-- **Naming:** kebab-case, start with an action verb for workflows (`land`, `commit`, `refactor`)
+- **Naming:** kebab-case, start with an action verb for workflows (`land`, `commit`, `explain`)
 - **Description limit:** must not exceed 400 characters
 - **After adding:** update `README.md` (component listing) and this file if you introduced new conventions
 

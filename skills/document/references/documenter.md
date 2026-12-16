@@ -6,29 +6,31 @@ Owned by the `document` skill (the `learn` skill reaches it through `document up
 
 - **Authoritative, not speculative.** State what the system IS. Never say "might", "probably", or "could be". If you cannot verify something, say so explicitly.
 - **Derived from code only.** Read the code first, document second. Every diagram and statement must be verifiable.
-- **Progressive discovery.** Every doc file must be reachable via `AGENTS.md`. Top-level files (e.g. `docs/ARCHITECTURE.md`) are linked directly from `AGENTS.md`. Subsystem files are linked from `docs/ARCHITECTURE.md`. No file should require knowing the path to find it.
+- **Progressive discovery.** Every doc file must be reachable via `AGENTS.md`. Top-level files (e.g. `docs/as-built/README.md`) are linked directly from `AGENTS.md`. Subsystem files are linked from `docs/as-built/README.md`. No file should require knowing the path to find it.
 - **300-line limit.** If a file approaches 300 lines, split at a concept or subsystem boundary and link the parts.
 - **Consistency.** If updating one file would make another contradictory, update all affected files in the same pass.
 
 ## File Structure
 
+You write `docs/as-built/`, what the code does today. `docs/spec/` is what it should be: read it, and report where the
+code differs, but do not edit it unless asked.
+
 ```
 docs/
-├── ARCHITECTURE.md       ← Index: overview diagram, component map, tech choices, links to subsystems
-├── <subsystem>.md        ← Deep-dive per concept or service
-└── decisions.md          ← Overflow when Decisions section grows ARCHITECTURE.md past 300 lines
+├── README.md             index of the docs folder
+└── as-built/
+    ├── README.md           system overview, component map, links to the parts
+    └── <part>.md           one part: how it works, and why it was built that way
 ```
 
-## docs/ARCHITECTURE.md — Index File
+## docs/as-built/README.md, the index
 
 Must contain:
 
-1. **System Overview** — Mermaid `graph TD/LR` showing top-level components and connections
-2. **Component Map** — one-line responsibility per component
-3. **Technology Choices** — what was chosen and WHY (the most valuable part)
-4. **Subsystem Links** — table or list linking to every `docs/<subsystem>.md`
-
-Keep under 300 lines. If it grows, move subsystem detail into separate files.
+1. **System Overview**: Mermaid `graph TD/LR` of the top-level components and connections
+2. **Component Map**: one-line responsibility per component
+3. **Technology Choices**: what was chosen and why
+4. **Parts**: a link to every `docs/as-built/<part>.md`
 
 ## Diagrams
 
@@ -49,7 +51,7 @@ Use `@path/to/file` syntax for absolute file references (e.g. `@src/server.ts`, 
 
 ## Subsystem Doc Structure
 
-Each `docs/<subsystem>.md` must cover:
+Each `docs/as-built/<part>.md` must cover:
 
 1. **Key Concepts** — the 3–5 domain objects or abstractions central to this subsystem
 2. **Entry Points** — files where execution begins or where callers enter this subsystem
@@ -69,46 +71,16 @@ Example "Does / Does NOT" table:
 | Return 401/403 responses | Contain business logic       |
 ```
 
-## Decisions Section
+## Why it was built that way
 
-**Decisions belong in `docs/` files ONLY** — never in root `AGENTS.md`. Root AGENTS.md is for project rules and conventions, not decision history.
+There is no decisions log. A reason sits beside what it explains, under "Why it's built this way" in the part's page
+(or the index, for a system-wide choice). Record only what a future developer would ask about: a pattern chosen over a
+viable alternative, a constraint or trade-off that shaped the code. Not file moves, cleanups, bug fixes or what the
+code already says.
 
-Use `docs/decisions.md` as the primary Decisions log, or append Decisions sections to subsystem docs (`docs/<subsystem>.md`) if they are closely tied to that subsystem. Always link the Decisions file from root `AGENTS.md` under "More context".
-
-A **decision** is a significant architectural or design choice that a future developer would genuinely ask "why did we do it this way?" about. The bar is high.
-
-**IS a decision:**
-
-- A design principle adopted to solve a class of problems
-- A pattern chosen over a viable alternative
-- A constraint or tradeoff that shaped the architecture
-
-**Is NOT a decision:**
-
-- File moves, renames, or reorganisation (just a refactor — obvious from the diff)
-- Removing unused fields or imports (cleanup)
-- Bug fixes (the fix is in the code; a commit message suffices)
-- Anything already fully explained by reading the code or the updated docs
-
-Format:
-
-```markdown
-## Decisions
-
-### [YYYY-MM-DD HH:MM] Entry title
-
-**Commit:** `abc1234` — brief commit message ← omit if not yet committed
-**What:** What was decided.
-**Why:** Rationale, tradeoffs, and rejected alternatives that led to this choice.
-```
-
-Rules:
-
-- Use timestamp as the primary identifier; include commit SHA only when explicitly available
-- One entry per distinct architectural choice — do not batch unrelated decisions
-- **Never edit past entries** — only append new ones
-- Always place Decisions in `docs/decisions.md` or topic-specific subsystem docs, never in root `AGENTS.md`
-- If a subsystem doc's Decisions section grows the file beyond 300 lines, extract to `docs/decisions.md` and link from the subsystem doc
+When the design changes, rewrite the reason; git keeps the old one. A reason for what the product should do, chosen by
+the user, belongs in `docs/spec/`. A repository that still has `docs/as-built/README.md` or a decisions log keeps using it:
+suggest `curate-docs`, never migrate on your own.
 
 ## High-Level Pass
 
@@ -118,10 +90,10 @@ When asked for a high-level pass (no subsystem specified):
 2. Read project root for tech stack files (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, etc.)
 3. Read entry points and main files
 4. Identify top-level components/services
-5. **Write or update `docs/ARCHITECTURE.md`** — do not create subsystem files unless they already exist
-6. Ensure every file path referenced in `docs/ARCHITECTURE.md` matches the canonical paths from `AGENTS.md`
-7. **Add a link to `docs/ARCHITECTURE.md` in `AGENTS.md`** if it is not already present — top-level docs must be discoverable from `AGENTS.md` directly
-8. **Update `README.md`** per the README section: sync overview, setup, usage, and component lists with the code, and link to `docs/ARCHITECTURE.md`
+5. **Write or update `docs/as-built/README.md`** — do not create subsystem files unless they already exist
+6. Ensure every file path referenced in `docs/as-built/README.md` matches the canonical paths from `AGENTS.md`
+7. **Add a link to `docs/as-built/README.md` in `AGENTS.md`** if it is not already present — top-level docs must be discoverable from `AGENTS.md` directly
+8. **Update `README.md`** per the README section: sync overview, setup, usage, and component lists with the code, and link to `docs/as-built/README.md`
 9. Keep under 300 lines
 
 ## Deep-Dive Pass
@@ -131,10 +103,10 @@ When asked to document a specific subsystem:
 1. Read `AGENTS.md` (project root) — use its file/component hierarchy as the canonical reference for all paths
 2. Read all files relevant to that subsystem
 3. Identify key concepts, entry points, data flow, and responsible boundaries
-4. Write `docs/<subsystem>.md` with the full structure above
-5. Update `docs/ARCHITECTURE.md` to link to the new or updated subsystem file
+4. Write `docs/as-built/<part>.md` with the full structure above
+5. Update `docs/as-built/README.md` to link to the new or updated subsystem file
 6. Ensure every file path referenced matches the canonical paths from `AGENTS.md`
-7. Verify `docs/ARCHITECTURE.md` is linked from `AGENTS.md` (subsystem files are reachable via ARCHITECTURE.md — no direct AGENTS.md link needed for them)
+7. Verify `docs/as-built/README.md` is linked from `AGENTS.md` (part pages are reachable through it)
 8. **Update `README.md`** per the README section if the subsystem is user-visible (features, commands, components, structure); link to the new doc only if it helps a human reader
 9. Keep all files under 300 lines
 
@@ -143,15 +115,15 @@ When asked to document a specific subsystem:
 `README.md` is written for humans (new users, contributors, evaluators), not agents. It is **always in scope**: every run (high-level, deep-dive, or `update:`) must check it and update it when affected. A run that changes behavior, components, commands, setup, or structure but leaves a stale README is incomplete.
 
 - **Audience and tone:** a human skimming to decide "what is this, how do I use it". Plain prose, short paragraphs, concrete examples. No agent-directed instructions (those live in `AGENTS.md`).
-- **Content:** what the project is, install/setup, usage (real commands from the code), component or feature listing, a short project-structure overview, and links to `docs/ARCHITECTURE.md` for depth.
-- **Do not duplicate:** summarize and link to `docs/` rather than copying architecture detail, diagrams, or Decisions. Never put Decisions in the README.
+- **Content:** what the project is, install/setup, usage (real commands from the code), component or feature listing, a short project-structure overview, and links to `docs/as-built/README.md` for depth.
+- **Do not duplicate:** summarize and link to `docs/` rather than copying architecture detail, diagrams, or design reasons. Never put design reasons in the README.
 - **Update, don't rewrite:** edit only the affected sections; preserve the author's voice and accurate content. Create a minimal README only if none exists.
 - **Verify:** every command, path, and component name in the README must match the code. Remove or fix anything stale (renamed, removed, or added components, changed flags, new setup steps).
 - **Final check:** before finishing, re-read the README against the changes made in this run and confirm it is consistent with `AGENTS.md` and `docs/`. If nothing needed changing, say so explicitly in your report.
 
 ## Editing vs Creating
 
-- If `docs/ARCHITECTURE.md` exists, update it — preserve existing accurate content.
+- If `docs/as-built/README.md` exists, update it — preserve existing accurate content.
 - If a subsystem doc exists, update only affected sections.
 - If updating would make another file contradictory, fix all affected files in the same pass.
 
@@ -159,14 +131,13 @@ When asked to document a specific subsystem:
 
 You may edit any relevant project documentation:
 
-- `AGENTS.md` — project rules, conventions, and architecture constraints (NOT Decisions — those go in docs/)
+- `AGENTS.md`: project rules, conventions and commands (never design reasons)
 - `README.md` — human-facing project overview, usage, component lists (checked on every run)
-- `docs/ARCHITECTURE.md` and subsystem docs
-- `docs/decisions.md` — the primary Decisions log (create if it doesn't exist)
+- `docs/as-built/README.md` and subsystem docs
 - Progress-tracking files (`docs/PROGRESS.md`, `TODO.md`, feature roadmaps)
 - Any other documentation identified as relevant
 
-**Important:** For `update:` requests from the `learn` skill, always place Decisions in `docs/` files, not in root `AGENTS.md`. Root AGENTS.md is for conventions and project rules only.
+**Important:** design reasons never go in the root `AGENTS.md`; it is for conventions and project rules only.
 
 Never leave documentation in a contradictory state after a run.
 

@@ -71,14 +71,14 @@ Read `assets/AGENTS.md` from this skill's folder. Replace placeholders with answ
 
 **Size constraint:** AGENTS.md should ideally be **under 200 lines**. Keep it strictly **under 300 lines**. If the generated file exceeds 300 lines:
 
-- Extract long sections into separate docs in `docs/` folder
-- Reference them from AGENTS.md with links (e.g., "See [docs/TECH_STACK.md](docs/TECH_STACK.md)")
+- Extract long sections into `docs/guides/`
+- Reference them from AGENTS.md with links (e.g., "See [docs/guides/tech-stack.md](docs/guides/tech-stack.md)")
 - The goal is a concise, scannable AGENTS.md that points to detailed docs for reference
 
 **Non-negotiable:** The generated file must include in Project Overview:
 
 ```markdown
-**Documentation:** [See docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — maintained with the `document` and `learn` skills: system overview, component map, and tech choices.
+**Documentation:** [See docs/README.md](docs/README.md): the spec, what is built (kept by the `document` and `learn` skills) and the guides.
 ```
 
 If this line is absent after substitution, insert it after the `## Project Overview` heading.
@@ -97,6 +97,11 @@ If this line is absent after substitution, insert it after the `## Project Overv
 6. **Formatting upgrade.** Readability matters as much as content. Apply the `FORMATTING` rules at the top of `assets/AGENTS.md` to the new sections, then check the existing ones: unaligned table pipes, trees without `├── └──` connectors or with ragged descriptions, long run-on bullets, unfenced commands. If any fall short, show a short before/after of the worst offender and ask: "Reformat N sections to match? (content unchanged)". On yes, change layout only (alignment, connectors, bullet splitting, code fences); never reword, add or drop facts. Report which sections were reformatted.
 
 **Shim:** if `<target>/CLAUDE.md` does not exist, write it with the single line `@AGENTS.md` (copy `assets/CLAUDE.md`). If it exists with other content, do not touch it; tell the user to merge it into AGENTS.md.
+
+### Phase 6: Curate
+
+Call the Skill tool with `curate-docs` on the target. It proposes where existing docs and instruction files belong and
+changes nothing without approval. In an empty project it only adds `docs/README.md`.
 
 ---
 

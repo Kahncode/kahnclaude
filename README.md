@@ -53,7 +53,7 @@ Run it again any time: it is idempotent.
 ```
 /kahnclaude:init           # generate or enhance AGENTS.md + the one-line CLAUDE.md shim
 /kahnclaude:setup-claude project  # permissions for teammates, .gitignore entries, optionally share the plugin
-/kahnclaude:document       # build docs/ARCHITECTURE.md so the agent knows the codebase
+/kahnclaude:document       # build docs/as-built/ so the agent knows the codebase
 ```
 
 `setup-claude project` can also add the KahnClaude marketplace to the project's `.claude/settings.json`, so teammates are offered the plugin when they open the repo. New projects: `/kahnclaude:new-project <astro|nextjs|fastapi> <path>` scaffolds the project and runs `init`; run `setup-claude project` afterwards.
@@ -144,14 +144,12 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `land-ui-session` | Tests, docs and full checks for a UI session, then merge |
 | `test` | Write or trim tests for a change by the testing rules (isolated context) |
 | `testing` | Which tests earn their place, and how to keep them independent and deterministic |
-| `refactor`          | Refactor a file against the project's AGENTS.md rules                                          |
 | `security-audit` | Vulnerability review and full audits ([Cloudflare's skill](https://github.com/cloudflare/security-audit-skill), MIT) |
 
 ### Issue trackers
 
 | Skill               | What It Does                                                                     |
 | ------------------- | -------------------------------------------------------------------------------- |
-| `github-issue`      | Implement a GitHub issue via `gh`: assign, branch, plan, code, test, PR          |
 | `plan`              | Idea to spec and fact-labeled GitHub issues; no argument surveys the backlog     |
 | `grill`             | Stress-test a design and record the decisions in `docs/`                         |
 
@@ -159,7 +157,8 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 
 | Skill      | What It Does                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------- |
-| `document` | No args: `docs/ARCHITECTURE.md` index; with args: subsystem deep-dive (isolated context)       |
+| `document` | No args: `docs/as-built/` overview; with args: subsystem deep-dive (isolated context)       |
+| `curate-docs` | Tidy docs and agent files into the standard layout, losing nothing |
 | `learn`    | Update docs from a git SHA, SHA range, a plain-text fact, or auto-detected changes             |
 | `explain`  | Explain code: overview, components, control flow, dependencies, gotchas                        |
 | `answer`   | Research a question: codebase, Context7 docs, web, or a given URL                              |

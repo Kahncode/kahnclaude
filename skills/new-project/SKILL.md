@@ -56,7 +56,7 @@ The stack files and the bundled script (`scripts/apply_template.py` in this skil
 8. **Update README.md**: the template's `README.md` still describes the template, so rewrite it for this project.
    - Replace the title with the project name and the template blurb with the project description plus a one-line stack summary from the new `AGENTS.md`.
    - Replace template-usage instructions ("create a repo from this template", "follow the checklist") with project setup: prerequisites (runtime version, package manager from the lockfile) and install steps.
-   - Keep sections that stay accurate (commands table, structure); correct any that no longer match `package.json`/`pyproject.toml` scripts. Link to `AGENTS.md` and `docs/ARCHITECTURE.md` rather than duplicating them.
+   - Keep sections that stay accurate (commands table, structure); correct any that no longer match `package.json`/`pyproject.toml` scripts. Link to `AGENTS.md` and `docs/README.md` rather than duplicating them.
    - If the template shipped no `README.md` (or only the init stub), generate a short one: title, description, stack, prerequisites, install, commands, links.
    - Show the user a summary of changes; never invent features or URLs not present in the description or `AGENTS.md`.
    - Commit: `docs: update README`.

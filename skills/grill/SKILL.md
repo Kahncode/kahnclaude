@@ -12,8 +12,8 @@ Question the user until you both hold the same design, and write it down as you 
 
 ## 1. Read before asking
 
-Read what the idea touches: `docs/` (`docs/spec/` is the design, `docs/research/` holds findings, the decisions file in
-`docs/spec/` records what was settled), then the code it affects. With no docs, work from the code, the project
+Read what the idea touches: `docs/` (`docs/spec/` is the design and why it was chosen, `docs/as-built/` what the code does,
+`docs/research/` findings), then the code it affects. With no docs, work from the code, the project
 instructions and what the user says.
 
 Looking up facts is your job: never ask what the docs, the code or a search can answer. Delegate a long lookup to a
@@ -38,10 +38,10 @@ While asking:
 
 Write each decision into `docs/` as soon as it is made, not at the end:
 
-- The design goes in the `docs/spec/` section it affects, a new one when none fits. It describes the target.
-- The decision and its reason go in the decisions file of `docs/spec/` (the one there, else `docs/spec/decisions.md`).
-  An unsettled question goes there under "Still open".
-- A term goes where the spec defines its vocabulary.
+- The design goes in the `docs/spec/<area>.md` it affects, a new one when none fits, with the reason beside it. It
+  describes the target.
+- An unsettled question goes under "Still open" in that page.
+- A term goes in `docs/spec/glossary.md`.
 - Facts you researched that outlive the session go in `docs/research/<topic>.md`.
 
 Create folders only when there is something to write. Do not commit.
