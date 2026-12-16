@@ -18,7 +18,7 @@ code differs, but do not edit it unless asked.
 ```
 docs/
 ├── README.md             index of the docs folder
-├── adr/                NNNN-slug.md, one decision each (written by the `adr` skill)
+├── adr/                YYYY-MM-DD-slug.md, one decision each (written by the `adr` skill)
 └── as-built/
     ├── README.md           system overview, component map, links to the parts
     └── <part>.md           one part: how it works, and why it was built that way

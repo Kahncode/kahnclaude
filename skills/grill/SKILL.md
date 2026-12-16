@@ -33,7 +33,7 @@ While asking:
 - A term that conflicts with the docs' vocabulary, or is vague or overloaded: name the conflict and propose one term.
 - Test ideas against concrete scenarios and edge cases.
 - Compare what the user says with the code, and surface contradictions.
-- A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR-0007 (event-sourced
+- A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR 2026-03-14 (event-sourced
   orders), worth reopening because ..."). Only the user reopens it.
 
 ## 3. Record
