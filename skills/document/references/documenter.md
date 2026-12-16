@@ -79,7 +79,7 @@ viable alternative, a constraint or trade-off that shaped the code. Not file mov
 code already says.
 
 When the design changes, rewrite the reason; git keeps the old one. A reason for what the product should do, chosen by
-the user, belongs in `docs/spec/`. A repository that still has `docs/as-built/README.md` or a decisions log keeps using it:
+the user, belongs in `docs/spec/`. A repository that still has `docs/ARCHITECTURE.md` or a decisions log keeps using it:
 suggest `curate-docs`, never migrate on your own.
 
 ## High-Level Pass
