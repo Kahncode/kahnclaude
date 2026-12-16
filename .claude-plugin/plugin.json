@@ -42,6 +42,7 @@
     "./skills/security-check",
     "./skills/setup-claude",
     "./skills/test",
+    "./skills/testing",
     "./skills/worktree"
   ]
 }

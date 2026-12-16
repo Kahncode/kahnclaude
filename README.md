@@ -140,7 +140,8 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `pr`                | PR title and description from the branch diff, push, `gh pr create`                            |
 | `worktree`          | Create a git worktree + branch for isolated task work                                          |
 | `review`            | Review the current diff: security, correctness, error handling, performance (isolated context) |
-| `test`              | Generate tests: explicit assertions, happy path, error and edge cases, project's framework     |
+| `test` | Write or trim tests for a change by the testing rules (isolated context) |
+| `testing` | Which tests earn their place, and how to keep them independent and deterministic |
 | `refactor`          | Refactor a file against the project's AGENTS.md rules                                          |
 | `security-check`    | Scan for exposed secrets, missing .gitignore entries, unsafe patterns                          |
 | `progress`          | File counts, test status, recent git activity, next actions                                    |
