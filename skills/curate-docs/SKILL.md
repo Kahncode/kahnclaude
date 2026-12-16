@@ -26,8 +26,12 @@ Done when: every file is listed with its content and its inbound references.
 - **Truth**: compare claims about current behaviour, paths and commands with the code. The code wins for `as-built/`.
   A difference between spec and code is not an error: the spec is the target.
 - **Duplication and contradiction**: two places saying the same or opposite things.
-- **Instructions**: rules in `AGENTS.md` that are wrong, repeated, or too long to be followed; hard rules an agent only
-  finds by opening another file.
+- **Length**: every file over 300 lines, and every file that pads, repeats itself or narrates what the code shows. Cut
+  first, split only what is still too long.
+- **AGENTS.md**: a part stays only if an agent needs it in most sessions and cannot see it from the code. Move the rest
+  to `docs/` (behaviour to `spec/`, how it works to `as-built/`, procedures to `guides/`) and leave a one-line pointer
+  saying when to read it. Flag wrong or repeated rules, and hard rules an agent only finds by opening another file.
+- **README.md**: judge it as a person arriving for the first time, by the README rules in the layout.
 
 Done when: every finding names its file and the evidence.
 

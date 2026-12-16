@@ -47,6 +47,17 @@ Create a folder only when there is something to put in it.
 - Rules agents must follow live in the repository, not only in a skill or plugin that another runner may not have.
 - No decisions, history or progress.
 
+## README.md
+
+Written for a person, in this order: what the project is and who it is for, in two sentences; how to install and run
+it, with commands you have checked; the first thing to do with it; where to learn more.
+
+- Plain sentences in the project's voice (`docs/brand/voice.md` when there is one). Short enough to read in a minute or
+  two.
+- Cut what reads as generated: walls of feature bullets, emoji headings, praise words, "comprehensive" overviews, file
+  trees nobody needs, the same thing said twice, instructions meant for agents.
+- Keep the author's own wording where it is accurate, and show the new README before replacing the old one.
+
 ## Writing
 
 One owner per fact, linked from elsewhere. Plain statements, no filler. Every doc is reachable from `AGENTS.md` through
