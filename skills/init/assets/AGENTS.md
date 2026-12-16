@@ -194,7 +194,7 @@ Always include: passwords, API keys, tokens, .env files, credentials -->
 - NEVER commit passwords, API keys, tokens, or secrets
 - NEVER commit `.env` files — always verify `.env` is in `.gitignore`
 - Before ANY commit: verify no secrets are staged
-- Use `security-check` agent to scan for exposed secrets
+- Use the `security-audit` skill for security reviews
 
 ### 1. Ask Before Deploying
 
