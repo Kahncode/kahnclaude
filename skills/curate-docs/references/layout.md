@@ -17,6 +17,7 @@ docs/
 ├── as-built/       what the code does today
 │   ├── README.md     system overview and component map
 │   └── <part>.md     how it works, and why it was built that way
+├── adr/            NNNN-slug.md, decisions that are hard to reverse
 ├── brand/          identity and voice, when the project has a brand
 ├── design/         UI rules and components, when it has a UI
 ├── guides/         how to work on it and run it: testing, deploying, naming
@@ -30,10 +31,13 @@ Create a folder only when there is something to put in it.
 - **spec/** is the target, including what is not built yet. It never records progress.
 - **brand/** is who the project is and how it sounds. **design/** is how its screens are built.
 - **as-built/** is derived from the code and states only what is there.
-- **A reason sits beside what it explains**, not in a decisions log. The user chose it, or it changes what the product
-  should do: the spec page. It is about how the code was built: the as-built page. A changed design rewrites the
-  reason; git keeps the old one. An existing decision log is folded into those pages, and entries that no longer
-  explain anything are dropped.
+- **A reason sits beside what it explains.** The user chose it, or it changes what the product should do: the spec
+  page. It is about how the code was built: the as-built page. A changed design rewrites the reason; git keeps the old
+  one.
+- **adr/** holds the decisions that are hard to reverse, surprising without context and the result of a real
+  trade-off: one short file each, written with the `adr` skill, linked in one line from the page it explains. An ADR
+  is never rewritten: a new one supersedes it. An existing decisions log becomes ADRs for the entries that meet that
+  bar; the rest become reasons beside what they explain, or are dropped when they no longer explain anything.
 - **guides/** is for procedures and project rules too long for `AGENTS.md`.
 - **research/** findings carry their date and sources, and are not kept current.
 - **Plans and task lists** belong in the issue tracker, not in docs.
@@ -45,7 +49,7 @@ Create a folder only when there is something to put in it.
 - Hard rules are written in it, since agents often do not follow a pointer. Longer guidance is a link with one line
   saying when to read it.
 - Rules agents must follow live in the repository, not only in a skill or plugin that another runner may not have.
-- No decisions, history or progress.
+- No decisions, history or progress. One rule points agents at `docs/adr/` before they change an area.
 
 ## README.md
 

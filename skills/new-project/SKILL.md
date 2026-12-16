@@ -61,7 +61,7 @@ The stack files and the bundled script (`scripts/apply_template.py` in this skil
    - Show the user a summary of changes; never invent features or URLs not present in the description or `AGENTS.md`.
    - Commit: `docs: update README`.
 
-9. **Report**: commit list (`git log --oneline`), files overwritten by the template, any failed steps, and next steps (`<pm> run dev`, review `AGENTS.md`). In Claude Code, tell the user to run `/kahnclaude:setup-claude project` for project permissions and plugin sharing.
+9. **Report**: commit list (`git log --oneline`), files overwritten by the template, any failed steps, and next steps (`<pm> run dev`, review `AGENTS.md`). In Claude Code, tell the user to run `/kahnclaude:setup-claude-project` for project permissions and plugin sharing.
 
 ## Notes
 

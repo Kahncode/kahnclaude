@@ -27,10 +27,3 @@ Run in `<target>`. Require a clean working tree (`git status --porcelain`); othe
 7. **Gitignore.** Remove the `.claude/skills`, `.claude/skills.bak-*`, `.claude/skills.*`, `.claude/agents.*` entries KahnClaude added (only those lines).
 8. **Manifest.** Delete `.agents/.kahnclaude` or `.claude/.kahnclaude`.
 9. Commit as `chore: replace KahnClaude copies with the kahnclaude plugin` after showing `git status`.
-
-## User-level cleanup (`~/.claude/`)
-
-1. In `~/.claude/settings.json` (back it up first), remove `hooks` entries referencing `~/.claude/hooks/block-write-outside-repo.py`, `notify.py` or any retired hook above; then delete those scripts from `~/.claude/hooks/`.
-2. Shipped skills in `~/.claude/skills/` and agents in `~/.claude/agents/`: same rules as project steps 4 and 6.
-3. Keep `statusLine`, `permissions`, `autoMode` and `~/.claude/statusline.py`: setup manages them in place.
-4. Delete `~/.claude/.kahnclaude`.

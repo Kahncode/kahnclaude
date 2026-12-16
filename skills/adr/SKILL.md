@@ -1,0 +1,58 @@
+---
+name: adr
+description: Record an architecture decision record in docs/adr/ when a decision is hard to reverse, surprising without context and the result of a real trade-off. Use when a design or technical choice is settled, to supersede an earlier decision, or to check a change against recorded decisions.
+argument-hint: "[decision and its context]"
+---
+
+# ADR
+
+Record a decision that a future reader would otherwise "fix". Most decisions do not need one: their reason is one
+sentence beside what it explains, in the `docs/spec/` or `docs/as-built/` page.
+
+**Input:** the decision, its context and the alternatives, from the argument or the conversation.
+
+## 1. Check the bar
+
+Write an ADR only when all three are true:
+
+1. **Hard to reverse**: changing your mind later costs meaningful work.
+2. **Surprising without context**: a reader of the code would wonder "why did they do it this way?"
+3. **A real trade-off**: there were genuine alternatives, and one was picked for specific reasons.
+
+If any is missing, do not write one: put the reason beside what it explains instead, and say so.
+
+What usually qualifies: architectural shape (monorepo, event sourcing), integration patterns between parts,
+technology with lock-in (database, auth provider, deployment target, not every library), boundaries and scope (the
+explicit no's too), deliberate deviations from the obvious path, constraints the code cannot show (compliance, a
+partner's latency contract), and alternatives rejected for non-obvious reasons.
+
+## 2. Check existing ADRs
+
+Read `docs/adr/`. If this decision contradicts one, tell the user: "Contradicts ADR-0007 (event-sourced orders),
+worth reopening because ...". Replace it only when the user agrees: the new ADR supersedes the old one.
+
+## 3. Write
+
+Path: `docs/adr/NNNN-slug.md`. Number = highest existing + 1, four digits; slug = short kebab-case title. Create
+`docs/adr/` only for the first ADR.
+
+```md
+# {Short title of the decision}
+
+{1-3 sentences: the context, what was decided, and why.}
+```
+
+That is a complete ADR. Add only what earns its place:
+
+- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`), once decisions get revisited.
+- **Considered Options**: when the rejected alternatives are worth remembering.
+- **Consequences**: when downstream effects are not obvious.
+
+Superseding: write the new ADR, then set the old one's status to `superseded by ADR-NNNN`. Never rewrite or delete
+the old one's content; it is the history.
+
+## 4. Link
+
+Add a one-line link beside what the decision explains: the `docs/spec/<area>.md` page for a product or scope
+decision, the `docs/as-built/<part>.md` page for how the code is built ("Why: see
+[ADR-0003](../adr/0003-postgres-for-orders.md)"). Report the path. Do not commit.

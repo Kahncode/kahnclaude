@@ -11,7 +11,7 @@ Projects no longer hold copies of KahnClaude: the plugin is installed at user le
 - **Old KahnClaude agents** left from a copy-based install: their instructions now live in skills (`test-writer` → `skills/test/SKILL.md`, `documenter` → `skills/document/references/documenter.md`); the other agents, `code-reviewer` included, were retired.
 - **Project-own components**: anything else in those folders. Candidates for porting.
 
-**Baseline.** If `<project>/.agents/.kahnclaude` or `<project>/.claude/.kahnclaude` exists (a copy-based install that `/kahnclaude:setup-claude` has not cleaned up yet), its `commit` is the **baseline**: the KahnClaude version that was copied. Old paths map as `.agents/skills/<name>/` (v2) or `.claude/skills/<name>/` (v1) → `skills/<name>/`, `.claude/hooks/<name>.py` → `hooks/<name>.py`. Renamed skills: `kc-fix-agent-skill` → `fix-skill`, `kc-generate-agents-md` → `init`, `kc-create-project` → `new-project`, `kc-install` → `setup-claude`, `kc-create-agent-skill` → `create-skill`. Without a manifest there is no baseline: compare two-way.
+**Baseline.** If `<project>/.agents/.kahnclaude` or `<project>/.claude/.kahnclaude` exists (a copy-based install that `/kahnclaude:setup-claude-user` has not cleaned up yet), its `commit` is the **baseline**: the KahnClaude version that was copied. Old paths map as `.agents/skills/<name>/` (v2) or `.claude/skills/<name>/` (v1) → `skills/<name>/`, `.claude/hooks/<name>.py` → `hooks/<name>.py`. Renamed skills: `kc-fix-agent-skill` → `fix-skill`, `kc-generate-agents-md` → `init`, `kc-create-project` → `new-project`, `kc-install` → `setup-claude`, `kc-create-agent-skill` → `create-skill`. Without a manifest there is no baseline: compare two-way.
 
 ### 2. Enumerate project components
 

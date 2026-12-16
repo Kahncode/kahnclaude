@@ -28,7 +28,7 @@ Use GitHub Issues. Include:
 
 - New skills and slash commands (`skills/<name>/SKILL.md`)
 - New hooks (`hooks/`)
-- Improvements to the templates (`skills/init/assets/AGENTS.md`, `skills/setup-claude/assets/CLAUDE.md`)
+- Improvements to the templates (`skills/init/assets/AGENTS.md`, `skills/setup-claude-user/assets/CLAUDE.md`)
 - Documentation improvements
 
 ## What's NOT Welcome
@@ -107,7 +107,7 @@ KahnClaude ships no subagents. Codex and Copilot install the same plugin but do 
 
 Hooks live in `hooks/<name>.py` and are wired in `hooks/hooks.json`. **Python only — no bash.** They run wherever the plugin is enabled.
 
-Only add a hook for something Claude Code does not do natively. Safety rules go in `permissions.deny` in `skills/setup-claude/assets/settings.json` (avoid `ask` rules: they force a prompt even in auto mode); linting, formatting, secret scanning and branch policy belong to each project's git hooks and CI, not KahnClaude.
+Only add a hook for something Claude Code does not do natively. Safety rules go in `permissions.deny` in `skills/setup-claude-user/assets/settings.json` and, identically, `skills/setup-claude-project/assets/permissions.json` (avoid `ask` rules: they force a prompt even in auto mode); linting, formatting, secret scanning and branch policy belong to each project's git hooks and CI, not KahnClaude.
 
 **Naming:** kebab-case describing the behavior; prefix `block-` when the hook denies or asks.
 
@@ -119,7 +119,7 @@ Only add a hook for something Claude Code does not do natively. Safety rules go 
 | `2`  | Block; stderr is fed back to Claude. On Stop this forces Claude to continue: check `stop_hook_active` to avoid loops |
 | other | Non-blocking error shown to the user only; Claude never sees it. Never use `1` to "warn" |
 
-A missing hook script makes `python3` exit 2, which blocks every matching tool call. When removing a hook, remove it from `hooks/hooks.json` in the same commit, and add it to the retired-hooks list in `skills/setup-claude/references/legacy.md`.
+A missing hook script makes `python3` exit 2, which blocks every matching tool call. When removing a hook, remove it from `hooks/hooks.json` in the same commit, and add it to the retired-hooks list in `references/legacy.md` of both `setup-claude-user` and `setup-claude-project`.
 
 **Required structure:**
 
@@ -184,7 +184,7 @@ Starting point for a new project's `AGENTS.md` (`assets/CLAUDE.md` next to it is
 - Append new rules — never remove without discussion
 - Each rule must explain **why**, not just what
 
-### `@skills/setup-claude/assets/CLAUDE.md`
+### `@skills/setup-claude-user/assets/CLAUDE.md`
 
 Installed at `@~/.claude/CLAUDE.md`. Keep it:
 

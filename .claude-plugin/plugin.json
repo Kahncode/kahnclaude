@@ -18,6 +18,7 @@
     "scaffolding"
   ],
   "skills": [
+    "./skills/adr",
     "./skills/answer",
     "./skills/brand-discovery",
     "./skills/brand-voice",
@@ -38,7 +39,8 @@
     "./skills/new-project",
     "./skills/plan",
     "./skills/security-audit",
-    "./skills/setup-claude",
+    "./skills/setup-claude-project",
+    "./skills/setup-claude-user",
     "./skills/test",
     "./skills/testing",
     "./skills/ui-session",

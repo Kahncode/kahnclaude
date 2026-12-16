@@ -27,9 +27,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
 **Instructions Mapping:**
 
 - **Section:** Tech Stack Details → Row 1
-  - Decision: `Engine`
+  - Area: `Engine`
   - Choice: `Unreal Engine [version]`
-  - Why: `[auto-filled with project goals, e.g., "Latest stable with ray tracing support"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[auto-filled with project goals, e.g., "Latest stable with ray tracing support"]`
 
 **Rationale:** Version determines available features, plugin compatibility, and debugging toolchain.
 
@@ -46,9 +46,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
 **Instructions Mapping:**
 
 - **Section:** Tech Stack Details
-  - Decision: `Source Control`
+  - Area: `Source Control`
   - Choice: `[Git / Perforce / SVN]`
-  - Why: `[e.g., "Perforce for large binary assets and team coordination; enforces workspace rules"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Perforce for large binary assets and team coordination; enforces workspace rules"]`
 
 **Rationale:** Determines tooling and workflow instructions. If Perforce, Claude commands must adapt git-based workflows to Perforce equivalents.
 
@@ -65,9 +65,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Project Overview → Description
   - Enhance: "Unreal Engine [version] [Project Type] ([Scope])"
 - **Section:** Tech Stack Details
-  - Decision: `Project Type`
+  - Area: `Project Type`
   - Choice: `[User Answer]`
-  - Why: `[e.g., "Multiplayer with dedicated server; requires replication graphs, network optimization, and rollback handling"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Multiplayer with dedicated server; requires replication graphs, network optimization, and rollback handling"]`
 
 **Rationale:** Multiplayer shapes architecture (replication, networking, lag compensation). Single-player allows simpler event-driven logic.
 
@@ -102,9 +102,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
     - **In-Engine:** `Engine / ... ; Source / [ProjectName] / ...` (root is engine)
     - **Engine-Source Mods:** Document which subsystems patched and why
 - **Section:** Tech Stack Details
-  - Decision: `Project Setup`
+  - Area: `Project Setup`
   - Choice: `[Setup Type]`
-  - Why: `[e.g., "In-Engine for tight integration; monorepo sync required"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "In-Engine for tight integration; monorepo sync required"]`
   - If Local Path: `Engine Path: [path or env var]`
 
 **Rationale:** Project structure determines build pipeline, sync/pull strategy, CI/CD layout, and whether monorepo rules apply. Misidentifying this breaks workflows.
@@ -120,9 +120,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
 **Instructions Mapping:**
 
 - **Section:** Tech Stack Details
-  - Decision: `Target Platforms`
+  - Area: `Target Platforms`
   - Choice: `[Platforms listed by user]`
-  - Why: `[e.g., "PC primary, PlayStation 5 stretch; requires platform-specific optimization and DRM"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "PC primary, PlayStation 5 stretch; requires platform-specific optimization and DRM"]`
 
 **Rationale:** Platforms influence shader complexity, memory constraints, and input handling.
 
@@ -164,9 +164,9 @@ When detected, this guide is loaded and the user is asked all questions below (o
 **Instructions Mapping:**
 
 - **Section:** Tech Stack Details
-  - Decision: `Key Plugins`
+  - Area: `Key Plugins`
   - Choice: `[Plugins listed, or "None (engine features only)"]`
-  - Why: `[e.g., "Advanced Sessions for cross-platform networking; custom AI plugin for behavior trees"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Advanced Sessions for cross-platform networking; custom AI plugin for behavior trees"]`
 
 **Rationale:** Plugins affect performance, compatibility, and available APIs for new code.
 

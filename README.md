@@ -34,7 +34,7 @@ Install at **user scope** (the default) so every project gets it. This brings al
 ### 2. Install the global rules (once per machine)
 
 ```
-/kahnclaude:setup-claude user
+/kahnclaude:setup-claude-user
 ```
 
 A plugin cannot ship permissions, a status line or instruction files, so this skill writes them into `~/.claude/` for you. It shows what you already have, lets you pick each part, backs up `settings.json` first and only adds what is missing:
@@ -52,21 +52,21 @@ Run it again any time: it is idempotent.
 
 ```
 /kahnclaude:init           # generate or enhance AGENTS.md + the one-line CLAUDE.md shim
-/kahnclaude:setup-claude project  # permissions for teammates, .gitignore entries, optionally share the plugin
+/kahnclaude:setup-claude-project  # permissions for teammates, .gitignore entries, optionally share the plugin
 /kahnclaude:document       # build docs/as-built/ so the agent knows the codebase
 ```
 
-`setup-claude project` can also add the KahnClaude marketplace to the project's `.claude/settings.json`, so teammates are offered the plugin when they open the repo. New projects: `/kahnclaude:new-project <astro|nextjs|fastapi> <path>` scaffolds the project and runs `init`; run `setup-claude project` afterwards.
+`setup-claude-project` can also add the KahnClaude marketplace to the project's `.claude/settings.json`, so teammates are offered the plugin when they open the repo. New projects: `/kahnclaude:new-project <astro|nextjs|fastapi> <path>` scaffolds the project and runs `init`; run `setup-claude-project` afterwards.
 
 ### Coming from a copy-based install
 
-If a project was set up with the old `/kc-install` (it has `.agents/.kahnclaude` or `.claude/.kahnclaude`), install the plugin, then run `/kahnclaude:setup-claude user` once and `/kahnclaude:setup-claude project` in each such project. They detect the old install and remove the copied skills, agents, hooks and their settings wiring, asking before deleting anything you modified. To keep a modification, send it upstream first with `/kahnclaude:contribute`.
+If a project was set up with the old `/kc-install` (it has `.agents/.kahnclaude` or `.claude/.kahnclaude`), install the plugin, then run `/kahnclaude:setup-claude-user` once and `/kahnclaude:setup-claude-project` in each such project. They detect the old install and remove the copied skills, agents, hooks and their settings wiring, asking before deleting anything you modified. To keep a modification, send it upstream first with `/kahnclaude:contribute`.
 
 ---
 
 ## Other Harnesses
 
-The skills are written to work in any harness that supports [Agent Skills](https://agentskills.io): skills call each other through the Skill tool by bare name, each skill folder is self-contained, and each carries Codex metadata (`agents/openai.yaml`). What stays Claude Code only: the hooks, `setup-claude`, and `context: fork` (other harnesses run `review` and `document` inline).
+The skills are written to work in any harness that supports [Agent Skills](https://agentskills.io): skills call each other through the Skill tool by bare name, each skill folder is self-contained, and each carries Codex metadata (`agents/openai.yaml`). What stays Claude Code only: the hooks, the `setup-claude-*` skills, and `context: fork` (other harnesses run `review` and `document` inline).
 
 Install one way per harness; installing both a plugin and skills.sh copies gives every skill twice.
 
@@ -168,8 +168,9 @@ From [ECC](https://github.com/affaan-m/ECC) (MIT).
 | Skill      | What It Does                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------- |
 | `document` | No args: `docs/as-built/` overview; with args: subsystem deep-dive (isolated context)       |
-| `curate-docs` | Tidy docs and agent files into the standard layout, losing nothing |
+| `curate-docs` | Tidy docs and agent files into the standard layout (spec, as-built, adr, guides), losing nothing; turns a decisions log into ADRs |
 | `learn`    | Update docs from a git SHA, SHA range, a plain-text fact, or auto-detected changes             |
+| `adr`      | Record a decision that is hard to reverse, surprising and a real trade-off in `docs/adr/` |
 | `explain`  | Explain code: overview, components, control flow, dependencies, gotchas                        |
 | `answer`   | Research a question: codebase, Context7 docs, web, or a given URL                              |
 
@@ -177,7 +178,8 @@ From [ECC](https://github.com/affaan-m/ECC) (MIT).
 
 | Skill         | What It Does                                                                                            |
 | ------------- | ------------------------------------------------------------------------------------------------------- |
-| `setup-claude` | Claude Code only. `user`: permissions, status line, auto mode context, global CLAUDE.md. `project`: permissions, .gitignore, plugin sharing. Removes old copy-based installs |
+| `setup-claude-user` | Claude Code only, once per machine: permissions, status line, auto mode context, global CLAUDE.md. Removes an old copy-based install from `~/.claude` |
+| `setup-claude-project` | Claude Code only, once per project: permissions, .gitignore, CLAUDE.local.md, plugin sharing, AGENTS.md. Removes an old copy-based install |
 | `init`        | Detect the stack and generate or enhance `AGENTS.md` (+ one-line `CLAUDE.md` shim)                      |
 | `new-project` | Create a project from a stack template (astro, nextjs, fastapi): init CLI, template overlay, AGENTS.md, README |
 | `create-skill` | Create a skill, agent or hook in the project, or in KahnClaude when run from its repository            |
@@ -205,7 +207,7 @@ Safety comes from `permissions` deny rules, auto mode and the sandbox. Linting, 
 
 ### Permissions
 
-Plugins cannot ship permissions, so `setup-claude` merges them into settings:
+Plugins cannot ship permissions, so `setup-claude-user` and `setup-claude-project` merge them into settings:
 
 - **`deny`** (holds in every mode, including auto and `bypassPermissions`):
   - Read: `.env` variants (`.env.example` stays readable; Write stays allowed so setup can create `.env`)
@@ -225,7 +227,7 @@ Read deny rules also apply to Bash commands Claude Code can analyze (`cat`, `hea
 - **`AGENTS.md` template** (`skills/init/assets/AGENTS.md`): every section carries `<!-- GUIDE -->` comments; `init` fills it from detection and a short interview and keeps it under 300 lines.
 - **Stack guides** (`skills/init/tech-stacks/`): Unreal, Astro, Next.js, FastAPI. Detection rules and guided questions for `init`.
 - **Stack templates** (`skills/new-project/references/`): Astro, Next.js, FastAPI. Init command, template repo and post-init steps for `new-project`.
-- **Global instructions** (`skills/setup-claude/assets/CLAUDE.md`): merged section by section into `~/.claude/CLAUDE.md`.
+- **Global instructions** (`skills/setup-claude-user/assets/CLAUDE.md`): merged section by section into `~/.claude/CLAUDE.md`.
 
 ---
 

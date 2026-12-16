@@ -14,7 +14,7 @@ Question the user until you both hold the same design, and write it down as you 
 
 Read what the idea touches: `docs/` (`docs/spec/` is the design and why it was chosen, `docs/as-built/` what the code does,
 `docs/brand/` and `docs/design/` identity and UI rules,
-`docs/research/` findings), then the code it affects. With no docs, work from the code, the project
+`docs/research/` findings, `docs/adr/` decisions already made), then the code it affects. With no docs, work from the code, the project
 instructions and what the user says.
 
 Looking up facts is your job: never ask what the docs, the code or a search can answer. Delegate a long lookup to a
@@ -33,7 +33,8 @@ While asking:
 - A term that conflicts with the docs' vocabulary, or is vague or overloaded: name the conflict and propose one term.
 - Test ideas against concrete scenarios and edge cases.
 - Compare what the user says with the code, and surface contradictions.
-- A choice that contradicts a recorded decision: say so before going on.
+- A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR-0007 (event-sourced
+  orders), worth reopening because ..."). Only the user reopens it.
 
 ## 3. Record
 
@@ -41,6 +42,8 @@ Write each decision into `docs/` as soon as it is made, not at the end:
 
 - The design goes in the `docs/spec/<area>.md` it affects, a new one when none fits, with the reason beside it. It
   describes the target.
+- A decision that is hard to reverse, surprising without context and a real trade-off also gets an ADR: call the
+  Skill tool with `adr`, and link it from the spec page.
 - An unsettled question goes under "Still open" in that page.
 - A term goes in `docs/spec/glossary.md`.
 - Facts you researched that outlive the session go in `docs/research/<topic>.md`.

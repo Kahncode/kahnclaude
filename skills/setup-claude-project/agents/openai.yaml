@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Claude (project)"
+  short_description: "Claude Code only: project permissions and setup"
+policy:
+  allow_implicit_invocation: false

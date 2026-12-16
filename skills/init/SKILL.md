@@ -9,7 +9,7 @@ Auto-detect your project's tech stack and generate a complete, annotated `AGENTS
 
 **Usage:** `init [<project-path>] [description]`
 
-If no path is given, the current directory is the target. Other skills (`setup-claude`, `new-project`) pass the target path, and `new-project` also passes the project description.
+If no path is given, the current directory is the target. Other skills (`setup-claude-project`, `new-project`) pass the target path, and `new-project` also passes the project description.
 
 **Mode is determined automatically:**
 
@@ -68,6 +68,10 @@ Auto-detect project name from: `package.json` name field, `.uproject` DisplayNam
 ### Phase 4: Instantiate Template
 
 Read `assets/AGENTS.md` from this skill's folder. Replace placeholders with answers and auto-detected values.
+
+AGENTS.md records what the stack is, not why. When an answer comes with a reason that is hard to reverse, surprising
+without context and a real trade-off (database, auth provider, engine version, source control), call the Skill tool
+with `adr` for it after writing AGENTS.md. Other reasons are left out.
 
 **Size constraint:** AGENTS.md should ideally be **under 200 lines**. Keep it strictly **under 300 lines**. If the generated file exceeds 300 lines:
 

@@ -18,6 +18,7 @@ code differs, but do not edit it unless asked.
 ```
 docs/
 ├── README.md             index of the docs folder
+├── adr/                NNNN-slug.md, one decision each (written by the `adr` skill)
 └── as-built/
     ├── README.md           system overview, component map, links to the parts
     └── <part>.md           one part: how it works, and why it was built that way
@@ -73,13 +74,16 @@ Example "Does / Does NOT" table:
 
 ## Why it was built that way
 
-There is no decisions log. A reason sits beside what it explains, under "Why it's built this way" in the part's page
-(or the index, for a system-wide choice). Record only what a future developer would ask about: a pattern chosen over a
-viable alternative, a constraint or trade-off that shaped the code. Not file moves, cleanups, bug fixes or what the
-code already says.
+A reason sits beside what it explains, under "Why it's built this way" in the part's page (or the index, for a
+system-wide choice). Record only what a future developer would ask about: a pattern chosen over a viable alternative,
+a constraint or trade-off that shaped the code. Not file moves, cleanups, bug fixes or what the code already says.
+
+A decision that is also hard to reverse and surprising without context gets an ADR: call the Skill tool with `adr`,
+passing the decision, its context and the alternatives. The page then links it in one line. Read `docs/adr/` before
+writing, and report where the code contradicts an accepted ADR; never edit an ADR to match the code.
 
 When the design changes, rewrite the reason; git keeps the old one. A reason for what the product should do, chosen by
-the user, belongs in `docs/spec/`. A repository that still has `docs/ARCHITECTURE.md` or a decisions log keeps using it:
+the user, belongs in `docs/spec/`. A repository that still has `docs/ARCHITECTURE.md` or a single decisions log keeps using it:
 suggest `curate-docs`, never migrate on your own.
 
 ## High-Level Pass

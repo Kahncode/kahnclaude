@@ -36,7 +36,7 @@ This is the baseline for duplicate detection throughout the plan.
 Scan and record:
 - `skills/*/SKILL.md` (plugin) and `.claude/skills/*/SKILL.md` (framework `kc-` skills) — name, description, what it does (slash commands are skills)
 - `hooks/*.py` and `@hooks/hooks.json` — event, matcher, behavior
-- `@skills/init/assets/AGENTS.md` and `@skills/setup-claude/assets/CLAUDE.md` — existing rules and patterns
+- `@skills/init/assets/AGENTS.md` and `@skills/setup-claude-user/assets/CLAUDE.md` — existing rules and patterns
 
 ### Step 3: Source Repository Discovery
 

@@ -45,7 +45,7 @@ project/
 │   ├── utils/         - Helper functions
 │   └── tests/         - Unit and integration tests
 ├── .claude/           - Claude Code configuration
-├── docs/              - Spec, as-built docs and guides
+├── docs/              - Spec, as-built docs, ADRs and guides
 ├── config/            - Environment and build configs
 └── README.md          - Getting started guide
 -->
@@ -67,19 +67,22 @@ project/
 
 ## Tech Stack Details
 
-<!-- GUIDE: Document key architectural decisions
-Format: Table with columns: Decision | Choice | Why
+<!-- GUIDE: The stack an agent must know to work here: what, not why
+Format: Table with columns: Area | Choice
 Examples:
-  - Database | PostgreSQL 15 | ACID transactions, JSON support, proven at scale
-  - Framework | Express | Lightweight, unopinionated, team expertise
-  - Auth | JWT + httpOnly cookies | Stateless, CSRF protection, mobile-friendly
-  - Deployment | Docker + Kubernetes | Scalability, multi-environment support
-  - Testing | Jest + Supertest | Fast feedback, snapshot testing, integration testing
--->
+  - Database | PostgreSQL 15
+  - Framework | Express 5
+  - Auth | JWT + httpOnly cookies
+  - Deployment | Docker + Kubernetes
+  - Testing | Jest + Supertest
+No reasons here: a choice that is hard to reverse, surprising and a real trade-off gets an ADR in docs/adr/ (adr skill);
+other reasons go beside what they explain in docs/ -->
 
-| Decision   | Choice                 | Why         |
-| ---------- | ---------------------- | ----------- |
-| [Category] | [Technology & Version] | [Reasoning] |
+| Area       | Choice                 |
+| ---------- | ---------------------- |
+| [Category] | [Technology & Version] |
+
+Why these were chosen: [docs/adr/](docs/adr/) for the decisions that are hard to reverse.
 
 ---
 
@@ -249,6 +252,7 @@ Examples:
 ### ALWAYS DO
 
 - Use the `learn` skill to keep `docs/as-built/` in sync with significant changes
+- Read the ADRs in `docs/adr/` that touch an area before changing it; if a change contradicts one, say so and let the user decide
 - Ask before refactoring more than 50 lines at once
 - Run the full test suite before committing
 - Check project structure and patterns BEFORE suggesting changes

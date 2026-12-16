@@ -6,7 +6,7 @@ Instructions for coding agents (Claude Code, Codex, OpenCode, pi) working on the
 
 KahnClaude is a personal, harness-neutral skill pack, distributed straight from this GitHub repository (not a public marketplace):
 
-- **Claude Code first**: the repo root is a Claude Code plugin (`.claude-plugin/`), with hooks and the `setup-claude` skill on top of the skills.
+- **Claude Code first**: the repo root is a Claude Code plugin (`.claude-plugin/`), with hooks and the `setup-claude-user` / `setup-claude-project` skills on top of the skills.
 - **Every other harness gets the same skills**: Codex and Copilot install the plugin through the `.claude-plugin/` fallback, Gemini CLI with `gemini skills install`, everything else through skills.sh (`npx skills add`). Skills must therefore work without Claude-only features.
 - **Nothing is copied into projects**: harnesses install and update the plugin themselves. Project-level setup is limited to what plugins cannot ship (permissions, settings, instruction files).
 
@@ -50,7 +50,9 @@ When adding any component (skill or slash command, agent, hook), update ALL of:
 2. `README.md` — component listing and description
 3. `CONTRIBUTING.md` — any new conventions introduced
 
-If adding a hook: wire it in `@hooks/hooks.json` with a `${CLAUDE_PLUGIN_ROOT}` path. If removing one: remove it from `hooks.json` and add it to the retired-hooks list in `@skills/setup-claude/references/legacy.md`, which cleans old copy-based installs.
+If adding a hook: wire it in `@hooks/hooks.json` with a `${CLAUDE_PLUGIN_ROOT}` path. If removing one: remove it from `hooks.json` and add it to the retired-hooks list in both `@skills/setup-claude-user/references/legacy.md` and `@skills/setup-claude-project/references/legacy.md`, which clean old copy-based installs.
+
+Permission rules exist twice, because skills are self-contained: `skills/setup-claude-user/assets/settings.json` (`permissions` block) and `skills/setup-claude-project/assets/permissions.json`. Change both in the same commit.
 
 ---
 
@@ -86,7 +88,7 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 - **Calling another skill**: write "Call the Skill tool with `<name>`" (bare name, no `/`, no `kahnclaude:` namespace), one skill per call. `/kahnclaude:<name>` is Claude Code syntax: use it only in text shown to a human
 - **User-invoked skills** (`disable-model-invocation: true`, paired with `policy.allow_implicit_invocation: false` in `agents/openai.yaml`) can only be started by a human, never by another skill. To chain into one, tell the user to run it
 - **`agents/openai.yaml`**: every skill has one with `interface.display_name` and `interface.short_description`; keep its invocation policy in sync with `disable-model-invocation`
-- **Claude Code only** features are fine when isolated: hooks, `setup-claude` (named for its harness; a future `setup-codex` would sit next to it), `context: fork`, `allowed-tools`, `argument-hint`, `$ARGUMENTS`. A skill body must still make sense without them
+- **Claude Code only** features are fine when isolated: hooks, `setup-claude-user` and `setup-claude-project` (named for their harness; a future `setup-codex-*` would sit next to them), `context: fork`, `allowed-tools`, `argument-hint`, `$ARGUMENTS`. A skill body must still make sense without them
 
 ### Python (hooks and skill scripts)
 - Scripts a skill needs live in that skill's `scripts/` folder (e.g. `skills/new-project/scripts/`), never in a top-level `scripts/`; reference them relative to the skill folder. No symlinks anywhere in the plugin: Codex drops them on install

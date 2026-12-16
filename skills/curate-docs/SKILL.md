@@ -1,6 +1,6 @@
 ---
 name: curate-docs
-description: Curate a repository's docs, AGENTS.md and other markdown written for agents into the standard layout (spec, as-built, guides, research, mockups), fixing stale, duplicated or misplaced content without losing any. Use to tidy or restructure project documentation, or when initialising a project.
+description: Curate a repository's docs, AGENTS.md and other markdown written for agents into the standard layout (spec, as-built, adr, guides, research, mockups), fixing stale, duplicated or misplaced content without losing any. Use to tidy or restructure project documentation, or when initialising a project.
 argument-hint: "[path or area] [--report]"
 ---
 
@@ -22,7 +22,10 @@ Done when: every file is listed with its content and its inbound references.
 
 ## 2. Check
 
-- **Place**: which folder of the layout each part belongs to. One file may hold several.
+- **Place**: which folder of the layout each part belongs to. One file may hold several. A decisions log, or a
+  decisions table in `AGENTS.md`, is split per entry: those meeting the ADR bar become ADRs (call the Skill tool with
+  `adr` for each, oldest first so numbers follow history), the rest become reasons beside what they explain or are
+  dropped.
 - **Truth**: compare claims about current behaviour, paths and commands with the code. The code wins for `as-built/`.
   A difference between spec and code is not an error: the spec is the target.
 - **Duplication and contradiction**: two places saying the same or opposite things.
