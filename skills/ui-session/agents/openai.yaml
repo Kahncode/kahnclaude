@@ -1,0 +1,5 @@
+interface:
+  display_name: "UI Session"
+  short_description: "Live UI iteration, one commit per request"
+policy:
+  allow_implicit_invocation: false

@@ -139,11 +139,15 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `commit`            | Conventional commit of staged changes; re-stages pre-commit auto-fixes once                    |
 | `pr`                | PR title and description from the branch diff, push, `gh pr create`                            |
 | `worktree`          | Create a git worktree + branch for isolated task work                                          |
+| `git-cleanup` | Remove done worktrees and branches |
+| `land` | Commit, PR, CI, fix and squash-merge |
+| `ui-session` | Live UI iteration, one commit per request, finished by `land` |
 | `review`            | Review the current diff: security, correctness, error handling, performance (isolated context) |
 | `test` | Write or trim tests for a change by the testing rules (isolated context) |
 | `testing` | Which tests earn their place, and how to keep them independent and deterministic |
 | `refactor`          | Refactor a file against the project's AGENTS.md rules                                          |
 | `security-check`    | Scan for exposed secrets, missing .gitignore entries, unsafe patterns                          |
+| `security-audit` | Vulnerability review and full audits ([Cloudflare's skill](https://github.com/cloudflare/security-audit-skill), MIT) |
 | `progress`          | File counts, test status, recent git activity, next actions                                    |
 
 ### Issue trackers
