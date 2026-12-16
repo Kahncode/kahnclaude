@@ -18,8 +18,7 @@ else does. Check commands, CI job names and conventions come from the project in
 
 ## 2. Complete
 
-Read the whole change (`git log` and `git diff` against the default branch). Changes committed without tests or docs,
-such as a `ui-session`'s: call the Skill tool with `testing` and write the tests the whole change needs, and update the
+Read the whole change (`git log` and `git diff` against the default branch). Changes committed without tests or docs: call the Skill tool with `testing` and write the tests the whole change needs, and update the
 docs it makes wrong.
 
 Done when: every changed behaviour is tested or deliberately left out, and no doc contradicts the change.

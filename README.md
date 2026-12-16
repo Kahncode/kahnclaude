@@ -141,7 +141,8 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `worktree`          | Create a git worktree + branch for isolated task work                                          |
 | `git-cleanup` | Remove done worktrees and branches |
 | `land` | Commit, PR, CI, fix and squash-merge |
-| `ui-session` | Live UI iteration, one commit per request, finished by `land` |
+| `ui-session` | Live UI iteration, one commit per request, finished by `land-ui-session` |
+| `land-ui-session` | Tests, docs and full checks for a UI session, then merge |
 | `review`            | Review the current diff: security, correctness, error handling, performance (isolated context) |
 | `test` | Write or trim tests for a change by the testing rules (isolated context) |
 | `testing` | Which tests earn their place, and how to keep them independent and deterministic |

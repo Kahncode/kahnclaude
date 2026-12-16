@@ -1,0 +1,5 @@
+interface:
+  display_name: "Land UI Session"
+  short_description: "Test, document and merge a UI session"
+policy:
+  allow_implicit_invocation: false

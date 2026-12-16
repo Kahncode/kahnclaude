@@ -1,6 +1,6 @@
 ---
 name: ui-session
-description: Interactive UI iteration in the default checkout. Make each requested change and commit it, with no tests until /land.
+description: Interactive UI iteration in the default checkout. Make each requested change and commit it, with no tests until /land-ui-session.
 argument-hint: "[first change, or the area of the UI]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A fast loop with a person watching the UI live. The dev server hot-reloads from the default checkout, so every edit goes
 there. Each request is one change or a batch: make it, commit it, report it. Tests, lint and docs wait for
-`/kahnclaude:land`.
+`/kahnclaude:land-ui-session`.
 
 This skill authorizes commits to the session's local branch after every request, not a push.
 
@@ -36,4 +36,4 @@ Done when: the branch is checked out in the default checkout and the user sees t
 No tests, lint, typecheck or build between requests. A dev server error or a console error the user reports is fixed in
 the next commit.
 
-The session ends when the user types `/kahnclaude:land`.
+The session ends when the user types `/kahnclaude:land-ui-session`.

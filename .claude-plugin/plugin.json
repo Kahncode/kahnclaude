@@ -32,6 +32,7 @@
     "./skills/jira",
     "./skills/jira-plan",
     "./skills/land",
+    "./skills/land-ui-session",
     "./skills/learn",
     "./skills/linear",
     "./skills/linear-plan",
