@@ -19,10 +19,13 @@
   ],
   "skills": [
     "./skills/answer",
+    "./skills/brand-discovery",
+    "./skills/brand-voice",
     "./skills/commit",
     "./skills/contribute",
     "./skills/create-skill",
     "./skills/curate-docs",
+    "./skills/design-system",
     "./skills/document",
     "./skills/explain",
     "./skills/fix-skill",

@@ -153,6 +153,16 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `plan`              | Idea to spec and fact-labeled GitHub issues; no argument surveys the backlog     |
 | `grill`             | Stress-test a design and record the decisions in `docs/`                         |
 
+### Brand and design
+
+From [ECC](https://github.com/affaan-m/ECC) (MIT).
+
+| Skill | What It Does |
+| --- | --- |
+| `brand-discovery` | Multi-session interview that produces a brandbook in `docs/brand/` |
+| `brand-voice` | A writing voice profile built from real samples |
+| `design-system` | Create or audit a design system: rules, one preview page, shared components |
+
 ### Knowledge
 
 | Skill      | What It Does                                                                                   |
