@@ -1,0 +1,3 @@
+interface:
+  display_name: "Document"
+  short_description: "Build or update architecture docs and README"

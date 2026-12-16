@@ -1,0 +1,3 @@
+interface:
+  display_name: "New Project"
+  short_description: "Scaffold a project from a stack template"

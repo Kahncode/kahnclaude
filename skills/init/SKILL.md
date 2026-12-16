@@ -3,13 +3,13 @@ name: init
 description: Auto-generate or enhance AGENTS.md (plus a one-line CLAUDE.md shim) by detecting tech stack and asking guided questions
 ---
 
-# /kahnclaude:init
+# Init
 
 Auto-detect your project's tech stack and generate a complete, annotated `AGENTS.md`, the harness-neutral instruction file read by Codex, OpenCode, pi and Claude Code. A one-line `CLAUDE.md` containing `@AGENTS.md` is written alongside so Claude Code loads it regardless of version.
 
-**Usage:** `/kahnclaude:init [<project-path>]`
+**Usage:** `init [<project-path>] [description]`
 
-If no path is given, the current directory is the target. When invoked by `/kahnclaude:setup` or `/kahnclaude:new-project`, the target project path is passed as an argument.
+If no path is given, the current directory is the target. Other skills (`setup-claude`, `new-project`) pass the target path, and `new-project` also passes the project description.
 
 **Mode is determined automatically:**
 
@@ -45,7 +45,6 @@ If multiple primary stacks are detected (e.g., Unreal + Python tooling), ask the
 **With a guide (e.g., Unreal):**
 
 - Read `tech-stacks/<tech-stack>.md` from this skill's folder
-- Ignore the `## Create Project` section (used only by `/kahnclaude:new-project`)
 - Use its guided questions tailored to this type of projects
 
 **Without a guide (other stacks):**
@@ -62,7 +61,7 @@ If multiple primary stacks are detected (e.g., Unreal + Python tooling), ask the
 
 Present questions one by one. All questions are optional — user can skip any.
 
-When invoked by `/kahnclaude:new-project`, the project description and interview answers are passed in. Use them to fill the template and do not ask those questions again; ask only what is still unanswered.
+**Resolve from the files first:** for each question with an `Auto-detection` rule in the guide, apply it to the target (config, manifests, lockfiles, `.nvmrc`, `engines`, scripts). A detected answer is final: do not ask it, and never ask a question whose answer would contradict what the files already ship. Print a short "Resolved from files" list (question: value). If a description was passed in, do not ask for one. Ask only what is still open.
 
 Auto-detect project name from: `package.json` name field, `.uproject` DisplayName, git remote `origin` URL, or folder name. Offer the detected value and let the user confirm or override.
 
@@ -79,7 +78,7 @@ Read `assets/AGENTS.md` from this skill's folder. Replace placeholders with answ
 **Non-negotiable:** The generated file must include in Project Overview:
 
 ```markdown
-**Documentation:** [See docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — maintained with `/kahnclaude:document` and `/kahnclaude:learn`: system overview, component map, and tech choices.
+**Documentation:** [See docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — maintained with the `document` and `learn` skills: system overview, component map, and tech choices.
 ```
 
 If this line is absent after substitution, insert it after the `## Project Overview` heading.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Jira"
+  short_description: "Implement a Jira issue end-to-end"

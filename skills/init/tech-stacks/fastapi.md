@@ -1,6 +1,6 @@
 # Tech Stack Guide: FastAPI
 
-Used by `/kahnclaude:init` when a FastAPI project is detected, and by `/kahnclaude:new-project fastapi` to scaffold a new one.
+Used by the `init` skill when a FastAPI project is detected. New projects are scaffolded by the `new-project` skill, which keeps its own create-project data.
 
 ---
 
@@ -12,35 +12,13 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 ---
 
-## Create Project
-
-Read by `/kahnclaude:new-project`. Values are literal; `<target>` is the project directory.
-
-- **Init command:** none (FastAPI has no official scaffolder; the template repo is the whole project)
-- **Template repo:** `https://github.com/Kahncode/py-fastapi-template.git`
-- **Template ref:** `main`
-- **Default package manager:** `uv` (the template is built on it: `pyproject.toml` + `uv.lock`)
-- **Package manager detection:** run `uv --version`. If missing, install it with `python -m pip install --upgrade uv` (same bootstrap as the template's `scripts/setup_dev_env.sh`) after asking the user.
-- **Post-init:** `uv sync`, then `uv run pre-commit install --install-hooks`, then smoke test `uv run python -c "import api.main"`
-
-Notes:
-
-- With no init command, `/kahnclaude:new-project` skips the init phase and the template is the first commit.
-- The template requires Python 3.14+ (`requires-python`). Check `python --version` before `uv sync`; uv can fetch a matching interpreter.
-- The template ships no `AGENTS.md`, so one is generated from `project/AGENTS.md` using the interview answers.
-- `uv run pytest` needs PostgreSQL (pytest-postgresql); do not use it as the smoke test.
-- After scaffolding, rename the project in `pyproject.toml` (`name`, `description`) and in `tests/config.yaml` (`app_name`).
-- The template README still shows `uvicorn src.main:app`; the real entry point is `api.main:app`.
-
----
-
 ## Questions & Mappings
 
 ### 1. Project Description
 
 **Question:** What will this API do? (purpose, main resources, consumers)
 
-**Expected Answer:** Free text. Asked by `/kahnclaude:new-project` if no description was passed.
+**Expected Answer:** Free text. Skip if a description was passed in (by `new-project`).
 
 **Instructions Mapping:** Project Overview → Description; seeds Key Patterns & Conventions.
 

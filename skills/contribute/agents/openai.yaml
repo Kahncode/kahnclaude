@@ -1,0 +1,5 @@
+interface:
+  display_name: "Contribute"
+  short_description: "Open PRs against KahnClaude from any project"
+policy:
+  allow_implicit_invocation: false

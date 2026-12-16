@@ -37,19 +37,10 @@ Check in order:
 
 After resolving the source:
 
-1. Identify which parts of the codebase changed or which facts are new
-2. Determine which documentation files are affected
-3. **Ask the user to confirm before writing significant changes** (more than a few lines)
-4. Update only the docs relevant to what changed — do not rewrite unrelated sections. Always check `README.md` (written for humans, not agents) and update it when the change affects features, setup, usage, components, or structure
-5. Append a Decisions entry for non-trivial changes, facts, or tech choices
-6. Scan commit messages for decision-worthy changes (non-trivial refactors, tech choices, removals)
+1. Identify which parts of the codebase changed or which facts are new. Scan commit messages for decision-worthy changes (non-trivial refactors, tech choices, removals).
+2. Determine which documentation files are affected: `AGENTS.md`, `docs/*.md`, and always `README.md` (written for humans) when the change affects features, setup, usage, components or structure. Auto-memory is not a substitute for these files.
+3. Show the user the planned updates. **Ask for confirmation before significant changes** (more than a few lines).
+4. Call the Skill tool with `document`, passing `update: ` followed by the confirmed plan: the facts or decisions, the SHA(s) when the source is a commit, and the files to touch. The `document` skill owns the documentation rules (Decisions format, README section, line limits) and does the writing.
+5. Relay its report.
 
-## Rules
-
-Follow the documentation rules in `../document/references/documenter.md` (the `document` skill's folder; read it first): where Decisions go, the README section, the 300-line limit, and "Auto-Memory Is Not Enough".
-
-- Update only the docs relevant to what changed; ask the user before writing significant changes.
-- Append Decisions entries where appropriate, with the SHA(s) when the source is a commit.
-- Target project files (`AGENTS.md`, `docs/*.md`, `README.md`): auto-memory is not a substitute.
-- Always review `README.md` for staleness; it is for human readers, so keep it concise and link to `docs/` rather than duplicating them.
-- Handle documentation updates here even if other work (code fixes, memory saves) was also requested in the same message.
+Handle documentation updates here even if other work (code fixes, memory saves) was also requested in the same message.

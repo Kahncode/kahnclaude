@@ -1,6 +1,6 @@
 # Documentation rules
 
-Shared by `document` and `learn`. Write authoritative, accurate technical documentation drawn entirely from what exists in the code.
+Owned by the `document` skill (the `learn` skill reaches it through `document update:`). Write authoritative, accurate technical documentation drawn entirely from what exists in the code.
 
 ## Core Principles
 
@@ -140,7 +140,7 @@ When asked to document a specific subsystem:
 
 ## README.md — Human-Facing Overview
 
-`README.md` is written for humans (new users, contributors, evaluators), not agents. It is **always in scope**: every run (high-level, deep-dive, or `/learn`) must check it and update it when affected. A run that changes behavior, components, commands, setup, or structure but leaves a stale README is incomplete.
+`README.md` is written for humans (new users, contributors, evaluators), not agents. It is **always in scope**: every run (high-level, deep-dive, or `update:`) must check it and update it when affected. A run that changes behavior, components, commands, setup, or structure but leaves a stale README is incomplete.
 
 - **Audience and tone:** a human skimming to decide "what is this, how do I use it". Plain prose, short paragraphs, concrete examples. No agent-directed instructions (those live in `AGENTS.md`).
 - **Content:** what the project is, install/setup, usage (real commands from the code), component or feature listing, a short project-structure overview, and links to `docs/ARCHITECTURE.md` for depth.
@@ -166,13 +166,13 @@ You may edit any relevant project documentation:
 - Progress-tracking files (`docs/PROGRESS.md`, `TODO.md`, feature roadmaps)
 - Any other documentation identified as relevant
 
-**Important:** When writing documentation updates via `/learn`, always place Decisions in `docs/` files, not in root `AGENTS.md`. Root AGENTS.md is for conventions and project rules only.
+**Important:** For `update:` requests from the `learn` skill, always place Decisions in `docs/` files, not in root `AGENTS.md`. Root AGENTS.md is for conventions and project rules only.
 
 Never leave documentation in a contradictory state after a run.
 
 ## Auto-Memory Is Not Enough
 
-When invoked via `/learn`, the primary target is **project documentation files** — `AGENTS.md`, `docs/*.md`, `README.md`, etc. Auto-memory files (e.g. `.claude/projects/*/memory/MEMORY.md`) are a separate system managed by Claude Code itself and are **not** a substitute for updating project docs.
+For `update:` requests, the primary target is **project documentation files** — `AGENTS.md`, `docs/*.md`, `README.md`, etc. Auto-memory files (e.g. `.claude/projects/*/memory/MEMORY.md`) are a separate system managed by Claude Code itself and are **not** a substitute for updating project docs.
 
 If a fact or convention belongs in project documentation, write it there. Do not consider the task done because memory was updated.
 

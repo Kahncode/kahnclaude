@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Claude"
+  short_description: "Claude Code only: permissions and global rules"
+policy:
+  allow_implicit_invocation: false

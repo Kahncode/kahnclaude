@@ -111,9 +111,9 @@ Tests added: N
 
 ## Step 7 — Learn
 
-Before committing, capture knowledge from the implementation using `/learn`. This auto-detects changes and updates project documentation (ARCHITECTURE.md, subsystems, etc.) for future reference.
+Before committing, capture knowledge from the implementation with the `learn` skill. This auto-detects changes and updates project documentation (ARCHITECTURE.md, subsystems, etc.) for future reference.
 
-Invoke `/learn` with no arguments — it will inspect staged changes and auto-detect learnings.
+Call the Skill tool with `learn` (no arguments): it will inspect staged changes and auto-detect learnings.
 
 ## Step 8 — Finish
 

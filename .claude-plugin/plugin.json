@@ -39,7 +39,7 @@
     "./skills/refactor",
     "./skills/review",
     "./skills/security-check",
-    "./skills/setup",
+    "./skills/setup-claude",
     "./skills/test",
     "./skills/worktree"
   ]

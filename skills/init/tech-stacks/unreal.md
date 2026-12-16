@@ -1,6 +1,6 @@
 # Tech Stack Guide: Unreal Engine
 
-This guide is used by `/kahnclaude:init` when an Unreal Engine project is detected (`.uproject` file in root).
+This guide is used by the `init` skill when an Unreal Engine project is detected (`.uproject` file in root).
 
 The following questions help populate `AGENTS.md` sections with Unreal-specific configurations and conventions.
 

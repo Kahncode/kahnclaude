@@ -1,7 +1,7 @@
 # Global Claude Rules
 
 > Installed at `~/.claude/CLAUDE.md`. Applies to every project.
-> Merge with `/kahnclaude:setup` — never overwrites existing content.
+> Merge with `/kahnclaude:setup-claude` — never overwrites existing content.
 
 ---
 

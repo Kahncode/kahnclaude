@@ -14,7 +14,7 @@ The user's argument describes what to create. If empty, ask.
 ## Step 1: Where does it go?
 
 - **This repository is KahnClaude** (`.claude-plugin/plugin.json` has `"name": "kahnclaude"`): create it in the plugin (table below, "KahnClaude" column).
-- **The user wants it in KahnClaude** ("for kahnclaude", "share it", "upstream"): create it with `/kahnclaude:contribute`, which opens a PR. Stop here.
+- **The user wants it in KahnClaude** ("for kahnclaude", "share it", "upstream"): tell the user to run `/kahnclaude:contribute` (it opens a PR against KahnClaude). Stop here.
 - **Otherwise**: create it in the current project ("Project" column).
 
 | Type | Project | KahnClaude |
@@ -28,7 +28,7 @@ If the type is unclear, ask. Prefer a skill: an agent only earns its place for c
 
 ## Step 2: Check for overlap
 
-List the existing skills, agents and hooks at the chosen location, and the installed KahnClaude skills (`/kahnclaude:*`). If something similar exists, ask whether to extend it instead.
+List the existing skills, agents and hooks at the chosen location, and the installed KahnClaude skills. If something similar exists, ask whether to extend it instead.
 
 ## Step 3: Create the file
 
@@ -48,7 +48,7 @@ description: "<What it does and when to use it>"
 <Process, patterns, and expertise to apply>
 ```
 
-- `name` equals the folder name: lowercase letters, digits, hyphens. KahnClaude plugin skills have no prefix (the plugin namespaces them as `/kahnclaude:<name>`); KahnClaude framework skills use `kc-`.
+- `name` equals the folder name: lowercase letters, digits, hyphens. KahnClaude plugin skills have no prefix (Claude Code namespaces them as `/kahnclaude:<name>`); KahnClaude framework skills use `kc-`.
 - `description` ≤ 400 characters, specific enough to avoid false activations.
 - `disable-model-invocation: true` for skills with side effects or that only run when the user invokes them.
 - `context: fork` runs the skill in an isolated subagent in Claude Code: use it for read-heavy work whose conclusion is all the user needs, never for skills that ask questions.

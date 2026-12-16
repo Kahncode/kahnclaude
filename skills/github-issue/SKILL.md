@@ -99,7 +99,7 @@ Tests added: N
 
 ## Step 7 — Learn
 
-Invoke `/learn` with no arguments to capture knowledge from the implementation into project documentation before committing.
+Call the Skill tool with `learn` (no arguments) to capture knowledge from the implementation into project documentation before committing.
 
 ## Step 8 — Finish
 

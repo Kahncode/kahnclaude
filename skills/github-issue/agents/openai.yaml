@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitHub Issue"
+  short_description: "Implement a GitHub issue end-to-end"

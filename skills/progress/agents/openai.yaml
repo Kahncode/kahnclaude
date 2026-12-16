@@ -1,0 +1,3 @@
+interface:
+  display_name: "Progress"
+  short_description: "Show project status and next actions"

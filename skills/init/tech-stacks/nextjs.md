@@ -1,6 +1,6 @@
 # Tech Stack Guide: Next.js
 
-Used by `/kahnclaude:init` when a Next.js project is detected, and by `/kahnclaude:new-project nextjs` to scaffold a new one.
+Used by the `init` skill when a Next.js project is detected. New projects are scaffolded by the `new-project` skill, which keeps its own create-project data.
 
 ---
 
@@ -12,31 +12,13 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 ---
 
-## Create Project
-
-Read by `/kahnclaude:new-project`. Values are literal; `<target>` is the project directory.
-
-- **Init command:** `npx create-next-app@latest <target> --ts --app --src-dir --tailwind --eslint --import-alias "@/*" --use-<pm> --skip-install --disable-git --yes`
-- **Template repo:** `https://github.com/kahncode/nextjs-template` (placeholder until the repo exists)
-- **Template ref:** `main`
-- **Default package manager:** `npm` (the Node default; offer only managers detected on PATH, never assume pnpm)
-- **Post-init:** `<pm> install`, then `<pm> run build` as a smoke test
-
-Notes:
-
-- Flags were checked against the `create-next-app` reference. Init runs before the interview with these literal defaults; the template overlay overwrites the result, so the flags are not tailored to answers.
-- `--yes` uses defaults for anything not given. Recent versions also add `AGENTS.md`.
-- The template repo is a normal functional Next.js project. Its files overwrite the init output, so init flags need not match user preferences.
-
----
-
 ## Questions & Mappings
 
 ### 1. Project Description
 
 **Question:** What will this app contain? (purpose, main screens, users)
 
-**Expected Answer:** Free text. Asked by `/kahnclaude:new-project` if no description was passed.
+**Expected Answer:** Free text. Skip if a description was passed in (by `new-project`).
 
 **Instructions Mapping:** Project Overview → Description; seeds Key Patterns & Conventions.
 

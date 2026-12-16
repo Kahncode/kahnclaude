@@ -1,6 +1,8 @@
 ---
 name: kc-import
 description: Analyze a repository's Claude Code components and selectively integrate them into KahnClaude
+metadata:
+  internal: true
 ---
 
 Analyze a target repository for Claude Code components and selectively integrate them into
@@ -34,7 +36,7 @@ This is the baseline for duplicate detection throughout the plan.
 Scan and record:
 - `skills/*/SKILL.md` (plugin) and `.claude/skills/*/SKILL.md` (framework `kc-` skills) — name, description, what it does (slash commands are skills)
 - `hooks/*.py` and `@hooks/hooks.json` — event, matcher, behavior
-- `@skills/init/assets/AGENTS.md` and `@skills/setup/assets/CLAUDE.md` — existing rules and patterns
+- `@skills/init/assets/AGENTS.md` and `@skills/setup-claude/assets/CLAUDE.md` — existing rules and patterns
 
 ### Step 3: Source Repository Discovery
 

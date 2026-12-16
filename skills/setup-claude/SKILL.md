@@ -1,15 +1,17 @@
 ---
-name: setup
-description: Configure what the KahnClaude plugin cannot ship itself - permission deny rules, status line, auto mode context and global instructions at user level, or permissions, gitignore and AGENTS.md in a project. Also removes old copy-based KahnClaude installs (v1/v2) from a project or ~/.claude.
+name: setup-claude
+description: Claude Code only. Configure what the KahnClaude plugin cannot ship itself - permission deny rules, status line, auto mode context and global instructions at user level, or permissions, gitignore and AGENTS.md in a project. Also removes old copy-based KahnClaude installs (v1/v2) from a project or ~/.claude.
 argument-hint: "[user | project [<project-path>]]"
 disable-model-invocation: true
 ---
 
-# KahnClaude setup
+# KahnClaude setup for Claude Code
 
-The plugin itself brings the skills, agents and hooks. Plugins cannot ship permissions, a status line or instruction files, so this skill writes those into settings, once per machine (`user`) or once per project (`project`). Nothing here needs re-running when the plugin updates.
+Everything this skill writes is Claude Code configuration (`~/.claude/`, `.claude/settings.json`, `CLAUDE.md`). If you are running in another harness (Codex, Copilot, Cursor, ...), stop and tell the user this skill does not apply there; the other KahnClaude skills work without it.
 
-**Usage:** `/kahnclaude:setup [user | project [<project-path>]]`. With no argument, ask which scope.
+The plugin itself brings the skills and hooks. Plugins cannot ship permissions, a status line or instruction files, so this skill writes those into settings, once per machine (`user`) or once per project (`project`). Nothing here needs re-running when the plugin updates.
+
+**Usage:** `/kahnclaude:setup-claude [user | project [<project-path>]]`. With no argument, ask which scope.
 
 Assets are in this skill's folder: `assets/settings.json` (permissions, `autoMode`, `statusLine`), `assets/CLAUDE.md` (global instructions), `assets/statusline.py`.
 
@@ -54,7 +56,7 @@ Assets are in this skill's folder: `assets/settings.json` (permissions, `autoMod
 
 6. **.gitignore**: ensure `CLAUDE.local.md`, `.claude/settings.local.json` and `.env` are listed; add the missing ones.
 
-7. **AGENTS.md**: if `<target>/AGENTS.md` is missing, or only a `CLAUDE.md` with content exists, offer to run `/kahnclaude:init <target>`. If it exists, offer enhance mode. Skip when called by `/kahnclaude:new-project`, which runs init itself.
+7. **AGENTS.md**: if `<target>/AGENTS.md` is missing, or only a `CLAUDE.md` with content exists, offer to generate it: call the Skill tool with `init`, passing `<target>`. If it exists, offer the same in enhance mode.
 
 8. Report what was written and what was skipped. Leave committing to the user.
 

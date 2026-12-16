@@ -1,0 +1,3 @@
+interface:
+  display_name: "Test"
+  short_description: "Write tests for a file or recent changes"

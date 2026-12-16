@@ -1,0 +1,5 @@
+interface:
+  display_name: "Fix Skill"
+  short_description: "Debug and fix a misbehaving skill"
+policy:
+  allow_implicit_invocation: false
