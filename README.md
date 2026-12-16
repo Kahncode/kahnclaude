@@ -137,18 +137,15 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | Skill               | What It Does                                                                                   |
 | ------------------- | ---------------------------------------------------------------------------------------------- |
 | `commit`            | Conventional commit of staged changes; re-stages pre-commit auto-fixes once                    |
-| `pr`                | PR title and description from the branch diff, push, `gh pr create`                            |
 | `worktree`          | Create a git worktree + branch for isolated task work                                          |
 | `git-cleanup` | Remove done worktrees and branches |
 | `land` | Commit, PR, CI, fix and squash-merge |
 | `ui-session` | Live UI iteration, one commit per request, finished by `land-ui-session` |
 | `land-ui-session` | Tests, docs and full checks for a UI session, then merge |
-| `review`            | Review the current diff: security, correctness, error handling, performance (isolated context) |
 | `test` | Write or trim tests for a change by the testing rules (isolated context) |
 | `testing` | Which tests earn their place, and how to keep them independent and deterministic |
 | `refactor`          | Refactor a file against the project's AGENTS.md rules                                          |
 | `security-audit` | Vulnerability review and full audits ([Cloudflare's skill](https://github.com/cloudflare/security-audit-skill), MIT) |
-| `progress`          | File counts, test status, recent git activity, next actions                                    |
 
 ### Issue trackers
 
@@ -182,7 +179,7 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 
 ## No Agents
 
-The plugin ships skills and hooks only, so every skill works the same in Claude Code, Codex and Copilot. Skills that benefit from a clean context (`review`, `document`) set `context: fork`: Claude Code runs them in an isolated subagent and returns only the result; other harnesses run them inline.
+The plugin ships skills and hooks only, so every skill works the same in Claude Code, Codex and Copilot. Skills that benefit from a clean context (`test`, `document`) set `context: fork`: Claude Code runs them in an isolated subagent and returns only the result; other harnesses run them inline.
 
 ---
 
