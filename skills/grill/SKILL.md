@@ -13,6 +13,7 @@ Question the user until you both hold the same design, and write it down as you 
 ## 1. Read before asking
 
 Read what the idea touches: `docs/` (`docs/spec/` is the design and why it was chosen, `docs/as-built/` what the code does,
+`docs/brand/` and `docs/design/` identity and UI rules,
 `docs/research/` findings), then the code it affects. With no docs, work from the code, the project
 instructions and what the user says.
 

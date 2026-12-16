@@ -19,7 +19,7 @@ This skill authorizes commits to the session's local branch after every request,
    and `git -C <checkout>`, even when the session started in another worktree.
 2. `git -C <checkout> status --short` and `branch --show-current`: ask about uncommitted changes before touching
    anything. On the default branch, create `feat/ui-<topic>`; on another, ask whether to continue on it.
-3. Read the project's design rules once, when it has them. Every change uses its tokens and components, and reuses a
+3. Read the project's design rules (`docs/design/`, or where the project keeps them) once. Every change uses its tokens and components, and reuses a
    component before making a new one.
 4. Ask the user to confirm the UI is up. Never stop or restart a process you did not start.
 

@@ -12,13 +12,15 @@ docs/
 │   ├── README.md     index of areas
 │   ├── <area>.md     behaviour, and why it was chosen
 │   ├── glossary.md   terms
-│   └── backlog.md    what is not planned yet
+│   ├── backlog.md    what is not planned yet
+│   └── mockups/      <name>/index.html, deleted once built
 ├── as-built/       what the code does today
 │   ├── README.md     system overview and component map
 │   └── <part>.md     how it works, and why it was built that way
+├── brand/          identity and voice, when the project has a brand
+├── design/         UI rules and components, when it has a UI
 ├── guides/         how to work on it and run it: testing, deploying, naming
-├── research/       <topic>.md, dated findings
-└── mockups/        <name>/index.html, deleted once built
+└── research/       <topic>.md, dated findings
 ```
 
 Create a folder only when there is something to put in it.
@@ -26,6 +28,7 @@ Create a folder only when there is something to put in it.
 ## What goes where
 
 - **spec/** is the target, including what is not built yet. It never records progress.
+- **brand/** is who the project is and how it sounds. **design/** is how its screens are built.
 - **as-built/** is derived from the code and states only what is there.
 - **A reason sits beside what it explains**, not in a decisions log. The user chose it, or it changes what the product
   should do: the spec page. It is about how the code was built: the as-built page. A changed design rewrites the
