@@ -25,13 +25,11 @@ Instructions for coding agents (Claude Code, Codex, OpenCode, pi) working on the
 
 | Folder | Purpose |
 |--------|---------|
-| `.agents/skills/` | Skills, including slash-command workflows — harness-neutral (Agent Skills format). `scope: project` ones are distributed to projects; `scope: framework` ones are never distributed. Skills that manage KahnClaude itself use the `kc-` prefix (`/kc-<name>`); the prefix does not imply scope |
-| `.claude/skills/` | Gitignored projection of `.agents/skills/` for Claude Code (junction/symlink/copy, created by the `link_skills.py` SessionStart hook) |
-| `.claude/agents/` | Agents distributed to projects (Claude Code only) |
-| `.claude/hooks/` | Hook scripts distributed to projects (Claude Code only) |
-| `.claude/settings.json` | Hooks wiring for this framework repo |
-| `project/` | `AGENTS.md`, `CLAUDE.md` shim and `settings.json` templates for new projects |
-| `global/` | Global `~/.claude/` config templates |
+| `.claude-plugin/` | `plugin.json` (manifest; its `skills` array decides which skills ship) and `marketplace.json` (the repo is its own marketplace) |
+| `skills/` | Plugin skills, including slash-command workflows (Agent Skills format, read by Claude Code, Codex, Copilot). Templates and scripts a skill needs live in its folder |
+| `hooks/` | Plugin hook scripts and `hooks.json` wiring (Claude Code only) |
+| `.claude/skills/` | Framework-only `kc-` skills that maintain this repo; never shipped |
+| `.claude/settings.json` | This repo's own permissions |
 | `inspiration/` | Read-only third-party references |
 
 ---
@@ -40,11 +38,11 @@ Instructions for coding agents (Claude Code, Codex, OpenCode, pi) working on the
 
 When adding any component (skill or slash command, agent, hook), update ALL of:
 
-1. The component file itself in `.agents/skills/<name>/SKILL.md` (skills and slash commands; KahnClaude-management ones use the `kc-` prefix), `.claude/agents/`, or `.claude/hooks/`
+1. The component file itself in `skills/<name>/SKILL.md` (plus its entry in `@.claude-plugin/plugin.json`), `hooks/`, or `.claude/skills/kc-<name>/` for a framework-only skill
 2. `README.md` — component listing and description
 3. `CONTRIBUTING.md` — any new conventions introduced
 
-If adding a hook: also wire it in `@.claude/settings.json` and `@project/settings.json`, and in `@global/settings.json` (with `~/.claude/hooks/` paths) if it is useful globally. If removing one: remove its wiring from all three before deleting the script, and add it to the removed-hooks list in `/kc-update`.
+If adding a hook: wire it in `@hooks/hooks.json` with a `${CLAUDE_PLUGIN_ROOT}` path. If removing one: remove it from `hooks.json` and add it to the retired-hooks list in `@skills/setup/references/legacy.md`, which cleans old copy-based installs.
 
 ---
 
@@ -64,8 +62,8 @@ Hooks must use only Python stdlib unless the dependency is explicitly documented
 This repo primarily contains Markdown and Python. Follow these conventions:
 
 ### Markdown (skills, agents, templates)
-- Use YAML frontmatter for metadata fields (name, description, scope)
-- Shared components (`.agents/`) must not depend on Claude-only features; Claude-specific frontmatter (`allowed-tools`, `argument-hint`) is allowed but optional to the body's meaning
+- Use YAML frontmatter for metadata fields (name, description)
+- Skills must not depend on Claude-only features; Claude-specific frontmatter (`allowed-tools`, `argument-hint`) is allowed but optional to the body's meaning
 - Do not tell agents to read `AGENTS.md`; harnesses load it automatically
 - Skill `name` must equal its folder name (lowercase, digits, hyphens; no `:`)
 - Keep skill prompts actionable and specific
@@ -73,11 +71,10 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 - No file > 300 lines
 - `description` fields must not exceed 400 characters
 - Use `@path/to/file` syntax for absolute file path references in `.md` files (e.g. `@src/main.py`, `@.claude/settings.json`); relative or fuzzy references (e.g. `file.ext`, `skills/`) are fine as-is
-- Agents that should auto-trigger must include `Use PROACTIVELY when [specific condition]` in their description — only for agents users would otherwise skip, not for agents users always invoke explicitly
-- Agents may be organized in subfolders: `core/` for cross-cutting concerns, `<stack>/` for tech-specific agents
+- The plugin ships no agents, so every skill works in every harness. For context isolation, give a skill `context: fork` (Claude Code runs it in a subagent, other harnesses inline); never on a skill that must ask the user questions
 
 ### Python (hooks and skill scripts)
-- Scripts a skill needs live in that skill's `scripts/` folder (e.g. `.agents/skills/kc-create-project/scripts/`), never in a top-level `scripts/`; they are copied with the skill
+- Scripts a skill needs live in that skill's `scripts/` folder (e.g. `skills/new-project/scripts/`), never in a top-level `scripts/`; reference them relative to the skill folder. No symlinks anywhere in the plugin: Codex drops them on install
 - Type hints on all functions
 - Hook exit codes (Claude Code semantics): `0` = proceed, optionally with a JSON decision on stdout (`permissionDecision`: `allow`/`deny`/`ask`, or `decision: "block"`); `2` = block, reason on `stderr` (fed back to Claude). Never exit `1` to warn: Claude never sees it
 - Prefer `permissions` deny rules over a hook when they can express the rule; avoid `ask` rules, which force a prompt even in auto mode
@@ -89,4 +86,5 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 
 - Work on feature branches — `feat/<name>`, `fix/<name>`, `docs/<name>`
 - Keep commits focused: one logical change per commit
-- Run `python -m py_compile .claude/hooks/*.py .agents/skills/*/scripts/*.py` to syntax-check hooks and scripts before committing
+- Run `python -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .` before committing
+- Run `claude --plugin-dir .` to test this checkout as the plugin

@@ -1,0 +1,46 @@
+{
+  "name": "kahnclaude",
+  "description": "Samuel Kahn's development workflow: commit, PR, issue-tracker flows, review, tests, docs, project setup and scaffolding.",
+  "author": {
+    "name": "Samuel Kahn",
+    "url": "https://kahncode.com"
+  },
+  "homepage": "https://github.com/Kahncode/kahnclaude",
+  "repository": "https://github.com/Kahncode/kahnclaude",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "git",
+    "pr",
+    "review",
+    "testing",
+    "documentation",
+    "scaffolding"
+  ],
+  "skills": [
+    "./skills/answer",
+    "./skills/commit",
+    "./skills/contribute",
+    "./skills/create-skill",
+    "./skills/document",
+    "./skills/explain",
+    "./skills/fix-skill",
+    "./skills/github-issue",
+    "./skills/github-issue-plan",
+    "./skills/init",
+    "./skills/jira",
+    "./skills/jira-plan",
+    "./skills/learn",
+    "./skills/linear",
+    "./skills/linear-plan",
+    "./skills/new-project",
+    "./skills/pr",
+    "./skills/progress",
+    "./skills/refactor",
+    "./skills/review",
+    "./skills/security-check",
+    "./skills/setup",
+    "./skills/test",
+    "./skills/worktree"
+  ]
+}

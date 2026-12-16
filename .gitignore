@@ -63,11 +63,5 @@ _ai_temp/
 # Uncomment this when importing from /inspiration to get claude code autocomplete. DO NOT COMMIT THIS CHANGE OR INSPIRATION TO THE REPOSITORY.
 inspiration/
 
-# Claude Code projection of .agents/skills (recreated by the link_skills.py SessionStart hook)
-.claude/skills
-.claude/skills.*
-.claude/agents
-.claude/agents.*
-
 # Claude worktrees, built by claude itself, not to be committed
 .claude/worktrees/        
