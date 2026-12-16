@@ -38,16 +38,16 @@ If the issue is not found, stop and report the error. If it is closed, ask the u
 
 ## Step 2 — Mark In Progress
 
-GitHub issues have no built-in "In Progress" state. Do the following, skipping anything already true:
-
 1. Assign to the current user: `gh issue edit ISSUE_NUMBER --add-assignee @me`
-2. If the repo has an `in progress` label (`gh label list --search "in progress"`), add it: `gh issue edit ISSUE_NUMBER --add-label "in progress"`. Do not create labels.
+2. If it carries `fact:ready`, take it off the factory so no run starts it meanwhile:
+   `gh issue edit ISSUE_NUMBER --remove-label fact:ready`, with a comment saying it is being done by hand. If a run of
+   it is already going, ask the user to stop it first and wait.
 
-If the issue uses a GitHub Project status field and the user asks for it to be updated, use `gh project item-edit`; otherwise skip it.
+Read its `## Read first` entries before planning, and treat its `## Acceptance criteria` as the definition of done.
 
 ## Step 3 — Create Branch
 
-Construct the branch name from issue type and title: `<type>/ISSUE_NUMBER-<slug>` where `type` is `fix` for a `bug` label and `feat` otherwise, and `slug` is the lowercase hyphenated title, max 40 chars.
+Construct the branch name from issue type and title: `<type>/ISSUE_NUMBER-<slug>` where `type` is `fix` for a `type:bug` or `bug` label and `feat` otherwise, and `slug` is the lowercase hyphenated title, max 40 chars.
 
 ```bash
 git status --porcelain

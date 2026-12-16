@@ -152,7 +152,8 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | `github-issue`      | Implement a GitHub issue via `gh`: assign, branch, plan, code, test, PR          |
 | `linear`            | Implement a Linear issue: In Progress, branch, plan, code, test, PR              |
 | `jira`              | Implement a Jira issue: In Progress, branch, plan, code, test, PR                |
-| `github-issue-plan` | Brainstorm and create or update GitHub issues (planning only)                    |
+| `plan`              | Idea to spec and fact-labeled GitHub issues; no argument surveys the backlog     |
+| `grill`             | Stress-test a design and record the decisions in `docs/`                         |
 | `linear-plan`       | Brainstorm and create or update Linear issues (planning only)                    |
 | `jira-plan`         | Brainstorm and create or update Jira issues (planning only)                      |
 
