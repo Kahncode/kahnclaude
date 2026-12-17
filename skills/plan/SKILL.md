@@ -53,7 +53,8 @@ Done when: the default branch holds the docs. No issue is created before this.
 ## 5. Create the issues
 
 Write each body to a temporary file and create the issues by `references/issues.md`: issues, sub-issues, blocked-by
-links, statuses, then the input issue (edited or closed as agreed in step 3).
+links, statuses, then the input issue (edited or closed as agreed in step 3, unless a run has started on it: then leave
+it and tell the user). Set `fact:ready` last, once an issue's body and links are complete.
 
 Done when: every confirmed task exists with its labels and links, and every "Read first" path is on the default branch.
 

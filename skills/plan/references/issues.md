@@ -23,7 +23,19 @@ Sections in this order:
 - `## Out of scope`
 - `## Acceptance criteria`: a `- [ ]` list, each item confirmable by a test, a `file:line` or a command.
 
-The body is the spec of the task: edit it when the plan changes, rather than commenting.
+The body is the spec of the task: until a run starts on it, edit it when the plan changes, rather than commenting.
+
+## Never edit an issue a run has started
+
+Once work on an issue has started (status In progress or later, a comment linking its run, or an open PR for it), its
+title, body, labels and links are frozen, even for a small fix. The agent works from the text it was given at the
+start: an edit does not reach it, and leaves the issue saying something other than what is being built. New or
+different work is a new issue; a correction the running work needs goes to the user, who decides whether to instruct
+or stop the run.
+
+A `fact:ready` issue can start at any second, so checking and then editing it is a race. To edit one that has not
+started: set it `fact:planned`, check again that no run started (if one did, restore `fact:ready` and stop), edit it,
+then set it `fact:ready` again.
 
 ## Sizing
 
@@ -47,12 +59,14 @@ none larger than one agent can hold.
 - No parent by default. A parent is made only after asking, and whether it goes out `fact:planned` or `fact:ready`; its
   sub-issues run only once it is ready. A parent with its own work also has a work type, a complexity and criteria.
 
-Leaf issues the user approved are created `fact:ready`. Never mark a parent `fact:ready` yourself.
+Leaf issues the user approved are created `fact:ready`, only once their text is final: a run may start at once. While
+one is still being discussed, it is `fact:planned`. Never mark a parent `fact:ready` yourself.
 
 ## Commands
 
 - Create: `gh issue create --title "..." --body-file <file> --label fact:ready --label type:feature --label complexity:standard`
 - Sub-issue: `gh issue create --parent <parent> ...` or `gh issue edit <parent> --add-sub-issue <child>`
+- An issue with a blocker or a parent link to add: create it `fact:planned`, add the link, then set it `fact:ready`.
 - Blocked by: `gh api --method POST repos/{owner}/{repo}/issues/<n>/dependencies/blocked_by -F issue_id=<id>`, the id
   from `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`. If it fails, write `Depends on #<n>` in the body.
 - Status, only where the repository has statuses: Backlog with `fact:planned`, Todo with `fact:ready`; never move an

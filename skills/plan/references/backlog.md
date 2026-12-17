@@ -19,5 +19,5 @@ design (a batch the user may mark `fact:ready`). Note stale backlog links and un
 ## Choose
 
 Show at most three candidates per theme, one line each, your recommendation first with its reason. Ask which to plan,
-and whether to fix stale links or mark the batch ready. Do only what the user approves. After filing, link the new
-issues from the backlog file.
+and whether to fix stale links or mark the batch ready. Do only what the user approves, and never edit or
+relabel an issue a run has started ([issues.md](issues.md)). After filing, link the new issues from the backlog file.
