@@ -7,6 +7,7 @@ Read-only until the user has chosen.
 - `docs/spec/backlog.md` or the backlog file `docs/spec/` has, when there is one.
 - `gh issue list --state open --label fact:idea --limit 200 --json number,title,labels`
 - The same for `fact:planned`.
+- The same for `type:human`: steps waiting on a person.
 - Open issues with no `fact:*` label.
 
 Read a body only when its title is not enough to place it.
@@ -14,7 +15,8 @@ Read a body only when its title is not enough to place it.
 ## Sort
 
 Group by theme. Rank: what blocks the current goal, items with no issue, ideas, then planned issues that need no more
-design (a batch the user may mark `fact:ready`). Note stale backlog links and untriaged issues without acting.
+design (a batch the user may mark `fact:ready`). Note stale backlog links and untriaged issues without acting. List open
+human tasks apart, those blocking other work first: they need doing, not planning.
 
 ## Choose
 

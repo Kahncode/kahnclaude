@@ -33,6 +33,8 @@ While asking:
 - A term that conflicts with the docs' vocabulary, or is vague or overloaded: name the conflict and propose one term.
 - Test ideas against concrete scenarios and edge cases.
 - Compare what the user says with the code, and surface contradictions.
+- A step only a person can take (an account, a secret, a setting in another service): name it, say what needs it and
+  when, and keep it in the final report, so planning files it as a task.
 - A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR 2026-03-14 (event-sourced
   orders), worth reopening because ..."). Only the user reopens it.
 
@@ -53,5 +55,5 @@ Create folders only when there is something to write. Do not commit.
 ## Stop here
 
 The session ends when no question is left and the user confirms the design is agreed. Then report the decisions, the
-files written and what is still open. Do not propose tasks, file issues or write code, even when asked "what next":
-tell the user to run `/kahnclaude:plan`.
+files written, the steps only a person can take and what is still open. Do not propose tasks, file issues or write
+code, even when asked "what next": tell the user to run `/kahnclaude:plan`.

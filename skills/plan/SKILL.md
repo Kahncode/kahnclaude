@@ -38,9 +38,12 @@ Propose the tasks in the conversation before creating any: title, `type:*`, `com
 what it builds, what to read first and what blocks it. Size and split by `references/issues.md`. Show the longest
 chain.
 
+List every step only a person can take as its own human task (`references/issues.md`), with what it blocks or what
+blocks it, or say there is none. No other task's text may ask a person to do something.
+
 Offer to do trivial work now instead of filing it. Ask before making any parent issue.
 
-Done when: the user confirmed the list, the dependencies and any parent.
+Done when: the user confirmed the list, the human tasks, the dependencies and any parent.
 
 ## 4. Push the docs
 
@@ -62,4 +65,5 @@ Done when: every confirmed task exists with its labels and links, and every "Rea
 
 Remove the worktree and temporary files without asking, unless the worktree holds work that is not pushed.
 
-Report: the docs commit, then each issue with its number, title, URL, labels and blockers.
+Report: the docs commit, then each issue with its number, title, URL, labels and blockers, the human tasks apart with
+when each is due.
