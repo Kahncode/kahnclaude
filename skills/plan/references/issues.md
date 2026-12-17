@@ -5,7 +5,9 @@ The factory starts open issues labeled `fact:ready`, so the body and labels are 
 ## Labels
 
 - One state: `fact:idea` (not planned yet, never runs), `fact:planned` (not approved), `fact:ready` (may run).
-- `fact:needs-human`: holds the issue. The factory sets it and only a person removes it; add it only when agreed.
+- `fact:needs-human`: holds the issue. The factory sets it and only a person removes it; add it only to a human task.
+- `type:human`: a human task (below), always with `fact:needs-human`, and with no `fact:ready`, other `type:*` or
+  `complexity:*`.
 - One `type:feature`, `type:bug`, `type:chore` or `type:incident`, and one `complexity:trivial`, `complexity:standard`
   or `complexity:complex`, on anything that runs.
 - `type:epic`: parents that hold a plan. For people; fact ignores it.
@@ -24,6 +26,24 @@ Sections in this order:
 - `## Acceptance criteria`: a `- [ ]` list, each item confirmable by a test, a `file:line` or a command.
 
 The body is the spec of the task: until a run starts on it, edit it when the plan changes, rather than commenting.
+
+## Human tasks
+
+Every step only a person can take (a repository setting, an account, a secret, a manual check in another service) is
+its own issue. Never leave it as a line in the docs, under another issue's `## Out of scope` or in a PR body: nothing
+tracks it there, so the work merges and fails in use.
+
+- Find them: for each task, ask what a person must do before it can be done, and what a person must do after it merged
+  for it to work.
+- Labels: `type:human` and `fact:needs-human`, never `fact:ready`, which would start an agent on it once released.
+- Body: `## Goal` (what it unlocks, what fails without it), `## Do` (numbered steps with the exact page, setting, value
+  or command) and `## Acceptance criteria` (how the person checks it worked), for someone who did not follow the
+  session. Never a secret's value.
+- Links: it blocks a task that cannot be done without it. A step that only makes sense after a merge is blocked by the
+  task that merges.
+- A step the session can take now, with the user's agreement, is done instead of filed.
+
+The person closes it as completed once done, which unblocks what depends on it.
 
 ## Never edit an issue a run has started
 
@@ -65,11 +85,12 @@ one is still being discussed, it is `fact:planned`. Never mark a parent `fact:re
 ## Commands
 
 - Create: `gh issue create --title "..." --body-file <file> --label fact:ready --label type:feature --label complexity:standard`
+- Human task: `gh issue create --title "..." --body-file <file> --label type:human --label fact:needs-human`
 - Sub-issue: `gh issue create --parent <parent> ...` or `gh issue edit <parent> --add-sub-issue <child>`
 - An issue with a blocker or a parent link to add: create it `fact:planned`, add the link, then set it `fact:ready`.
 - Blocked by: `gh api --method POST repos/{owner}/{repo}/issues/<n>/dependencies/blocked_by -F issue_id=<id>`, the id
   from `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`. If it fails, write `Depends on #<n>` in the body.
-- Status, only where the repository has statuses: Backlog with `fact:planned`, Todo with `fact:ready`; never move an
-  issue already further along. List them with
+- Status, only where the repository has statuses: Backlog with `fact:planned`, Todo with `fact:ready` or `type:human`;
+  never move an issue already further along. List them with
   `gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){planningStatuses(first:20){nodes{id name}}}}'`
   and set one with the `setIssueStatus` mutation.
