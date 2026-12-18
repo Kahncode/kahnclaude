@@ -44,7 +44,7 @@ A plugin cannot ship permissions, a status line or instruction files, so this sk
 | **Permissions**       | `~/.claude/settings.json` `permissions.deny`    | Blocks reading or editing secrets (`.env`, keys, credentials, cloud configs) in every mode, see [Permissions](#permissions) |
 | **Status line**       | `~/.claude/statusline.py` + `statusLine`        | `cwd \| branch \| model \| ctx% \| $cost \| rate-limit %`                                       |
 | **Auto mode context** | `~/.claude/settings.json` `autoMode`            | Describes a solo developer machine to the auto mode classifier; asks for your GitHub owner and workspace folder |
-| **Global rules**      | `~/.claude/CLAUDE.md`                           | Cross-project rules (security, coding standards), appended section by section, never overwriting yours |
+| **Global rules**      | `~/.claude/CLAUDE.md`                           | Cross-project rules (security, coding standards), appended section by section to an existing file, never overwriting yours; never created when you have none |
 
 Run it again any time: it is idempotent.
 
@@ -211,7 +211,7 @@ Plugins cannot ship permissions, so `setup-claude-user` and `setup-claude-projec
 
 - **`deny`** (holds in every mode, including auto and `bypassPermissions`):
   - Read: `.env` variants (`.env.example` stays readable; Write stays allowed so setup can create `.env`)
-  - Read and Edit: `secrets/` and `.secrets/` folders, `*credential*`, `service-account*.json`, `.npmrc`, `.pypirc`, `.pgpass`, `.my.cnf`, `.git-credentials`, `.netrc`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, SSH private keys, `~/.ssh/`, `~/.aws/`, `~/.azure/`, `~/.config/gcloud/`, `~/.docker/config.json`
+  - Read and Edit: `secrets/` and `.secrets/` folders, `service-account*.json`, `.npmrc`, `.pypirc`, `.pgpass`, `.my.cnf`, `.git-credentials`, `.netrc`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, SSH private keys, `~/.ssh/`, `~/.aws/`, `~/.azure/`, `~/.config/gcloud/`, `~/.docker/config.json`
   - Bash: `rm -rf` on `/`, `~` or `$HOME`, as a backstop for `bypassPermissions`
 - **`allow`**: only routine writes (`git add`, `git commit`, `git tag`, `mkdir`) and Context7. Read-only commands never prompt anyway.
 - **No `ask` rules**: they force a prompt in every mode, including auto.
@@ -227,7 +227,7 @@ Read deny rules also apply to Bash commands Claude Code can analyze (`cat`, `hea
 - **`AGENTS.md` template** (`skills/init/assets/AGENTS.md`): every section carries `<!-- GUIDE -->` comments; `init` fills it from detection and a short interview and keeps it under 300 lines.
 - **Stack guides** (`skills/init/tech-stacks/`): Unreal, Astro, Next.js, FastAPI. Detection rules and guided questions for `init`.
 - **Stack templates** (`skills/new-project/references/`): Astro, Next.js, FastAPI. Init command, template repo and post-init steps for `new-project`.
-- **Global instructions** (`skills/setup-claude-user/assets/CLAUDE.md`): merged section by section into `~/.claude/CLAUDE.md`.
+- **Global instructions** (`skills/setup-claude-user/assets/CLAUDE.md`): merged section by section into an existing `~/.claude/CLAUDE.md`; none is created.
 
 ---
 

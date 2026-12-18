@@ -27,7 +27,7 @@ Done when: `<root>` is on an up-to-date default branch, or you said why it stays
 
 ## 2. Dry run
 
-Run `python <this skill's folder>/scripts/worktree_cleanup.py --dry-run` from `<root>`. Then mark every `remove` line that may be in use:
+Run `python3 <this skill's folder>/scripts/worktree_cleanup.py --dry-run` from `<root>`. Then mark every `remove` line that may be in use:
 
 - the worktree this session runs in;
 - a worktree with activity in the last 24 hours (`git -C <path> reflog -1 --date=iso`, and the folder's

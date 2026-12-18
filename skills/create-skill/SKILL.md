@@ -80,5 +80,5 @@ Python, stdlib only, type hints. Exit `0` to proceed (optionally with a JSON dec
 
 ## Step 4: Check and document
 
-1. `python -m py_compile` on any new Python file. In KahnClaude, also `claude plugin validate .`.
+1. `python3 -m py_compile` on any new Python file. In KahnClaude, also `claude plugin validate .`.
 2. In KahnClaude: add the component to `README.md`, and to `CONTRIBUTING.md` if it introduces a convention. In a project: mention it in `AGENTS.md` if other contributors should know about it.
