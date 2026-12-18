@@ -33,7 +33,7 @@ The stack files and the bundled script (`scripts/apply_template.py` in this skil
 
 4. **Apply the template repo**:
    ```
-   python <this-skill-folder>/scripts/apply_template.py <template-repo> <template-ref> <target>
+   python3 <this-skill-folder>/scripts/apply_template.py <template-repo> <template-ref> <target>
    ```
    - Template files overwrite init output (including `package.json`). Show the user the `OVERWROTE` and `ADDED` lists.
    - If the template repo is unreachable (placeholder URL, no network), report it and ask: continue with the init output only (the interview then runs in full), or abort. Do not fail silently.

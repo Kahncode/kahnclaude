@@ -6,7 +6,8 @@ Event: PreToolUse
 Matcher: Edit|Write|NotebookEdit
 
 Allowed without asking: the project directory, ~/.claude/, the system temp
-directory (Claude's scratchpad lives there) and any permissions.additionalDirectories
+directory, Claude Code's own temp folder (/tmp/claude-<uid>, where its scratchpad
+lives on macOS and Linux) and any permissions.additionalDirectories
 from the user, project and local settings files. Writes into a .git folder always ask.
 
 Only covers the file tools: Bash redirections and cp/mv are not seen by this hook.
@@ -72,6 +73,18 @@ def additional_directories(project: Path) -> list[Path]:
     return dirs
 
 
+def temp_dirs() -> list[Path]:
+    """The system temp directory and Claude Code's own one.
+
+    On macOS the system temp directory is $TMPDIR (/var/folders/...), but Claude Code
+    keeps its scratchpad under /tmp/claude-<uid> (/private/tmp on macOS).
+    """
+    dirs = [Path(tempfile.gettempdir()).resolve()]
+    if hasattr(os, "getuid"):
+        dirs.append((Path("/tmp") / f"claude-{os.getuid()}").resolve())  # noqa: S108
+    return dirs
+
+
 def main() -> None:
     try:
         data = json.load(sys.stdin)
@@ -95,7 +108,7 @@ def main() -> None:
     if ".git" in target.parts:
         ask(f"'{file_path}' is inside a .git folder.")
 
-    allowed = [project, (Path.home() / ".claude").resolve(), Path(tempfile.gettempdir()).resolve()]
+    allowed = [project, (Path.home() / ".claude").resolve(), *temp_dirs()]
     allowed += additional_directories(project)
     if any(is_within(target, root) for root in allowed):
         sys.exit(0)

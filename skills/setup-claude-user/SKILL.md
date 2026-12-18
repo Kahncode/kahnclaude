@@ -1,6 +1,6 @@
 ---
 name: setup-claude-user
-description: Claude Code only. Once per machine, configure what the KahnClaude plugin cannot ship - permission deny rules, status line, auto mode context and global CLAUDE.md in ~/.claude. Also removes an old copy-based KahnClaude install from ~/.claude.
+description: Claude Code only. Once per machine, configure what the KahnClaude plugin cannot ship - permission deny rules, status line, auto mode context, and the global CLAUDE.md when one exists, in ~/.claude. Also removes an old copy-based KahnClaude install from ~/.claude.
 disable-model-invocation: true
 ---
 
@@ -26,7 +26,7 @@ Assets are in this skill's folder: `assets/settings.json` (permissions, `autoMod
    - **Permissions**: the `permissions` deny rules from `assets/settings.json` (secret files, credentials, destructive `rm -rf`)
    - **Status line**: copy `assets/statusline.py` to `~/.claude/statusline.py` and add the `statusLine` key
    - **Auto mode context**: the `autoMode` block. Ask for `<GITHUB_OWNER>` (trusted GitHub user or org) and `<WORKSPACE_PATH>` (folder holding their repositories) and substitute them. For `environment`, skip a template line whose `**Label**:` prefix an existing line already uses.
-   - **Global instructions**: merge `assets/CLAUDE.md` into `~/.claude/CLAUDE.md`. If absent, copy it; otherwise append only the sections (separated by `---`) that are missing. Never overwrite existing sections.
+   - **Global instructions**: only when `~/.claude/CLAUDE.md` already exists: append the sections of `assets/CLAUDE.md` (separated by `---`) that it lacks. Never overwrite existing sections. When the file is absent, do not offer this part and never create the file.
 
    If nothing is picked, stop without writing.
 

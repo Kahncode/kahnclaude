@@ -2,7 +2,7 @@
 """
 Remove the git worktrees and local branches whose work is done.
 
-Run from any checkout of the repository: `python worktree_cleanup.py` (`--dry-run` to only list).
+Run from any checkout of the repository: `python3 worktree_cleanup.py` (`--dry-run` to only list).
 
 A worktree goes when it has no uncommitted changes and its work is done: its branch's latest PR is merged or
 closed, its upstream is gone, or it has no commit `the default branch lacks (`git cherry`); a detached worktree when its

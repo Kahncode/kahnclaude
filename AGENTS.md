@@ -65,6 +65,8 @@ All hooks in `hooks/` must be written in Python. No bash. Reasons:
 
 Hooks must use only Python stdlib unless the dependency is explicitly documented and widely available.
 
+Commands in hooks, skills and docs call `python3`, never `python`: stock macOS and many Linux distributions have no `python`.
+
 ---
 
 ## Code Style
@@ -103,6 +105,6 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 
 - Work on feature branches — `feat/<name>`, `fix/<name>`, `docs/<name>`
 - Keep commits focused: one logical change per commit
-- Run `python -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .` before committing
+- Run `python3 -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .` before committing
 - `npx skills@latest add . --list` shows what skills.sh would install (should list the plugin skills only)
 - Run `claude --plugin-dir .` to test this checkout as the plugin

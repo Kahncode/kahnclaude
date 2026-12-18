@@ -18,7 +18,7 @@ Use GitHub Issues. Include:
 1. Create a branch from `main` (`git checkout -b feat/your-change`)
 2. Make your changes
 3. Run `/code-review` in Claude Code on every file you changed
-4. Syntax-check Python and validate the plugin: `python -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .`
+4. Syntax-check Python and validate the plugin: `python3 -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .`
 5. Try it live: `claude --plugin-dir .` loads this checkout as the plugin
 6. Commit with conventional format: `feat(skills): add review skill`
 
@@ -161,7 +161,7 @@ if __name__ == "__main__":
 **After adding a hook:**
 
 1. Wire it in `@hooks/hooks.json`: `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/your-hook.py"`
-2. Syntax-check: `python -m py_compile hooks/your-hook.py`
+2. Syntax-check: `python3 -m py_compile hooks/your-hook.py`
 3. Test with mock stdin: `echo '{"tool_name":"Write","tool_input":{"file_path":"/tmp/x"}}' | python3 hooks/your-hook.py`
 
 ---
@@ -170,7 +170,7 @@ if __name__ == "__main__":
 
 Stack guides live in `skills/init/tech-stacks/<name>.md`, next to the master template `skills/init/assets/AGENTS.md`. Read `unreal.md` for the expected structure: detection pattern, numbered questions with AGENTS.md section mappings, and rationale for each question. Guides are Markdown only and are read in place by the `init` skill; they are never copied to projects. After adding a guide, update `README.md` to list it.
 
-**Project templates (optional):** to make a stack available to `new-project`, add `skills/new-project/references/<name>.md`. It must list, as literal bold-labelled bullets: the init command per package manager (non-interactive, no install, no git, `<target>` placeholder; write `none` when the stack has no scaffolder and the template repo is the whole project), `Template repo` (git URL of a functional, opinionated project; it overlays the init output, and `init` then runs the stack guide's `Auto-detection` rules against the result to skip already-answered questions, so keep those rules accurate), `Template ref`, `Default package manager` (the language's own default, e.g. npm for Node; never assume an alternative) and `Post-init` steps. Verify init flags against current docs (Context7) when adding or changing one. Helper scripts live in `skills/new-project/scripts/` (Python, stdlib only, type hints, cross-platform) and must pass `python -m py_compile`.
+**Project templates (optional):** to make a stack available to `new-project`, add `skills/new-project/references/<name>.md`. It must list, as literal bold-labelled bullets: the init command per package manager (non-interactive, no install, no git, `<target>` placeholder; write `none` when the stack has no scaffolder and the template repo is the whole project), `Template repo` (git URL of a functional, opinionated project; it overlays the init output, and `init` then runs the stack guide's `Auto-detection` rules against the result to skip already-answered questions, so keep those rules accurate), `Template ref`, `Default package manager` (the language's own default, e.g. npm for Node; never assume an alternative) and `Post-init` steps. Verify init flags against current docs (Context7) when adding or changing one. Helper scripts live in `skills/new-project/scripts/` (Python, stdlib only, type hints, cross-platform) and must pass `python3 -m py_compile`.
 
 ---
 
@@ -200,7 +200,7 @@ Installed at `@~/.claude/CLAUDE.md`. Keep it:
 - [ ] New plugin skill listed in `.claude-plugin/plugin.json`; `claude plugin validate .` passes
 - [ ] `README.md` updated with description
 - [ ] This file updated if new conventions introduced
-- [ ] If hook: syntax-checked (`python -m py_compile`)
+- [ ] If hook: syntax-checked (`python3 -m py_compile`)
 - [ ] If hook: wired in `@hooks/hooks.json`
 - [ ] No secrets, credentials, or personal data in any file
 
