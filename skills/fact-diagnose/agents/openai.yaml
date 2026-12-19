@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fact Diagnose"
+  short_description: "Why a fact project, task or run is stuck"

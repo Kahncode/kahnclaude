@@ -152,6 +152,7 @@ In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the sam
 | ------------------- | -------------------------------------------------------------------------------- |
 | `plan`              | Idea to spec and fact-labeled GitHub issues; no argument surveys the backlog     |
 | `grill`             | Stress-test a design and record the decisions in `docs/`                         |
+| `fact-diagnose`     | Why a [fact](https://sofact.dev) project, task or run is stuck or failed, from its link |
 
 ### Brand and design
 
