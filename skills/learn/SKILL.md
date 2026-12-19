@@ -27,8 +27,8 @@ Update project documentation from what changed or was learned.
 1. Identify what changed or is new, commit messages included.
 2. Pick the docs: `docs/as-built/` for what the code now does and why it was built so; `docs/spec/` only when the
    user's decision changes what the product should do; `docs/adr/` when a decision is hard to reverse, surprising
-   and a real trade-off (the plan says so, and `document` calls the `adr` skill); `docs/guides/` for procedures; `AGENTS.md` for rules and
-   commands; `README.md` when features, setup, usage or structure change. Auto-memory is not a substitute.
+   and a real trade-off (the plan says so, and `document` calls the `adr` skill); `docs/guides/` for procedures that will be
+   repeated, never one-time steps; `AGENTS.md` for rules and commands; `README.md` when features, setup, usage or structure change. Auto-memory is not a substitute.
 3. Interactive: show the planned updates and ask before significant ones.
 4. Call the Skill tool with `document`, passing `update: ` and the plan: the facts, the SHA(s), the files to touch.
    It owns the writing rules.

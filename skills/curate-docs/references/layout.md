@@ -38,7 +38,8 @@ Create a folder only when there is something to put in it.
   trade-off: one short file each, written with the `adr` skill, linked in one line from the page it explains. An ADR
   is never rewritten: a new one supersedes it. An existing decisions log becomes ADRs for the entries that meet that
   bar; the rest become reasons beside what they explain, or are dropped when they no longer explain anything.
-- **guides/** is for procedures and project rules too long for `AGENTS.md`.
+- **guides/** is permanent: procedures people or agents will repeat, and project rules too long for `AGENTS.md`. Steps
+  done once, such as a repository setting or an account to create, go in full in the issue of the person who does them.
 - **research/** findings carry their date and sources, and are not kept current.
 - **Plans and task lists** belong in the issue tracker, not in docs.
 

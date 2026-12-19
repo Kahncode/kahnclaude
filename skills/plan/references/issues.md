@@ -39,6 +39,10 @@ tracks it there, so the work merges and fails in use.
 - Body: `## Goal` (what it unlocks, what fails without it), `## Do` (numbered steps with the exact page, setting, value
   or command) and `## Acceptance criteria` (how the person checks it worked), for someone who did not follow the
   session. Never a secret's value.
+- The body holds every detail, with a direct link to each page the person opens. No `## Read first`, and no step that
+  says to follow a file in `docs/`. A link to background is fine when the steps work without opening it.
+- Never have another task write a guide for a human task's one-time steps. A detail that only exists once a blocker
+  merges is named in the step ("the command #12 adds") and filled in when it merges, before the person starts.
 - Links: it blocks a task that cannot be done without it. A step that only makes sense after a merge is blocked by the
   task that merges.
 - A step the session can take now, with the user's agreement, is done instead of filed.
