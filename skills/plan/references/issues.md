@@ -84,15 +84,20 @@ none larger than one agent can hold.
 - No parent by default. A parent is made only after asking, and whether it goes out `fact:planned` or `fact:ready`; its
   sub-issues run only once it is ready. A parent with its own work also has a work type, a complexity and criteria.
 
-Leaf issues the user approved are created `fact:ready`, only once their text is final: a run may start at once. While
-one is still being discussed, it is `fact:planned`. Never mark a parent `fact:ready` yourself.
+**`fact:ready` goes on last, never at creation.** A run can start the second the label appears, before the issue's
+parent or blockers exist, and neither holds a run that has already started. File in this order:
+
+1. The parent, if any, `fact:planned` unless the user chose otherwise. Never mark a parent `fact:ready` yourself.
+2. Every child, `fact:planned`, its text final.
+3. The sub-issue and blocked-by links, then check they are all there.
+4. Only then flip the children the user approved to `fact:ready`. One still being discussed stays `fact:planned`.
 
 ## Commands
 
-- Create: `gh issue create --title "..." --body-file <file> --label fact:ready --label type:feature --label complexity:standard`
+- Create: `gh issue create --title "..." --body-file <file> --label fact:planned --label type:feature --label complexity:standard`
 - Human task: `gh issue create --title "..." --body-file <file> --label type:human --label fact:needs-human`
 - Sub-issue: `gh issue create --parent <parent> ...` or `gh issue edit <parent> --add-sub-issue <child>`
-- An issue with a blocker or a parent link to add: create it `fact:planned`, add the link, then set it `fact:ready`.
+- Ready, last, once its links exist: `gh issue edit <n> --remove-label fact:planned --add-label fact:ready`
 - Blocked by: `gh api --method POST repos/{owner}/{repo}/issues/<n>/dependencies/blocked_by -F issue_id=<id>`, the id
   from `gh api repos/{owner}/{repo}/issues/<blocker> --jq .id`. If it fails, write `Depends on #<n>` in the body.
 - Status, only where the repository has statuses: Backlog with `fact:planned`, Todo with `fact:ready` or `type:human`;
