@@ -13,7 +13,7 @@ docs/
 │   ├── <area>.md     behaviour, and why it was chosen
 │   ├── glossary.md   terms
 │   ├── backlog.md    what is not planned yet
-│   └── mockups/      <name>/index.html, deleted once built
+│   └── mockups/      <name>/index.html, throwaway, deleted once built
 ├── as-built/       what the code does today
 │   ├── README.md     system overview and component map
 │   └── <part>.md     how it works, and why it was built that way
@@ -30,6 +30,9 @@ Create a folder only when there is something to put in it.
 
 - **spec/** is the target, including what is not built yet. It never records progress.
 - **brand/** is who the project is and how it sounds. **design/** is how its screens are built.
+- **Mockups** follow the project's own rule. Without one, a mockup is throwaway, in `spec/mockups/`, deleted once
+  built. A master mockup, drawing every screen in every state and kept in step by each UI change, is kept: it lives
+  beside the UI code, out of `docs/`, once a test or a build reads it.
 - **as-built/** is derived from the code and states only what is there.
 - **A reason sits beside what it explains.** The user chose it, or it changes what the product should do: the spec
   page. It is about how the code was built: the as-built page. A changed design rewrites the reason; git keeps the old

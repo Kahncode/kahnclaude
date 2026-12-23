@@ -28,7 +28,8 @@ Done when: the branch is checked out in the default checkout and the user sees t
 ## Each request
 
 1. When the feedback is ambiguous (which element, which state, how much), ask, offering your likeliest reading. A clear
-   request gets no question. Discuss a larger design choice on an HTML mockup showing before and after.
+   request gets no question. Discuss a larger design choice on a mockup: the project's master mockup when it has one,
+   else an HTML mockup showing before and after.
 2. Change only what was asked.
 3. Commit at once: the changed files by name, one Conventional Commit. A hook failure is fixed, never skipped.
 4. Report in one or two lines: what changed, where to look, the short SHA.

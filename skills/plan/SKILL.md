@@ -27,8 +27,11 @@ Done when: the labels exist and the worktree is at the latest default branch.
 Call the Skill tool with `grill`, reading and writing `docs/` in the worktree. Its "Stop here" hands back to this
 skill: continue with step 3 instead of telling the user to run `plan`.
 
-UI work is decided on an HTML mockup in `docs/spec/mockups/<name>/index.html`, self-contained, showing before and after and
-following the design rules in `docs/design/`. Mark what the user approves with `data-approved="<what>"`.
+UI work is decided on an HTML mockup, following the design rules in `docs/design/`. Where the project says how it
+mocks up (`AGENTS.md`, `docs/design/`, a master mockup), follow that. With no such rule, use a throwaway mockup in
+`docs/spec/mockups/<name>/index.html`, self-contained, showing before and after, and suggest a master mockup once: one
+page that draws every screen in every state, which each UI change updates, so the whole app can be reviewed at any
+time. Mark what the user approves with `data-approved="<what>"`.
 
 Done when: the user says the design is agreed and `docs/` in the worktree says all of it.
 
