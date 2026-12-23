@@ -20,8 +20,9 @@ Sections in this order:
 - `## Goal`
 - `## Read first`: exact files and spec sections.
 - `## Do`: numbered in build order, stable foundation first, each step leaving the repository green.
-- `## Approved mockup`, when one applies: the file and, per `data-approved` element, the literal HTML in a fenced
-  block. Never a description in its place. The plan's last task deletes the mockup.
+- `## Approved mockup`, when one applies: the file (or the master mockup's address) and, per `data-approved` element,
+  the literal HTML in a fenced block. Never a description in its place. The plan's last task deletes a throwaway
+  mockup; a master mockup is kept, and the tasks keep it in step with what they build.
 - `## Out of scope`
 - `## Acceptance criteria`: a `- [ ]` list, each item confirmable by a test, a `file:line` or a command.
 
