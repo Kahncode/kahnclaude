@@ -1,5 +1,3 @@
 interface:
   display_name: "Plan"
   short_description: "Idea to spec and GitHub issues"
-policy:
-  allow_implicit_invocation: false

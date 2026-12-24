@@ -38,6 +38,7 @@
     "./skills/land-ui-session",
     "./skills/learn",
     "./skills/new-project",
+    "./skills/next-in-backlog",
     "./skills/plan",
     "./skills/security-audit",
     "./skills/setup-claude-project",

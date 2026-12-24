@@ -1,0 +1,5 @@
+interface:
+  display_name: "Next in Backlog"
+  short_description: "Triage and plan the backlog theme by theme"
+policy:
+  allow_implicit_invocation: false

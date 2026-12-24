@@ -1,8 +1,7 @@
 ---
 name: plan
-description: Take an idea to GitHub issues. Grill the design, mock up UI, agree the task breakdown, push the spec, then file the issues with fact labels, sub-issues and blockers. With no argument, survey the backlog and choose what to plan.
+description: Take an idea to GitHub issues. Grill the design, mock up UI, agree the task breakdown, push the spec, then file the issues with fact labels, sub-issues and blockers. Use only when the user or a skill asks to plan.
 argument-hint: "[idea, problem or issue number]"
-disable-model-invocation: true
 ---
 
 # Plan
@@ -10,8 +9,8 @@ disable-model-invocation: true
 From an idea to issues an agent can run. Read [references/issues.md](references/issues.md) before step 1: it holds
 how tasks are labeled, written, sized, linked and created. Requires `gh`, authenticated.
 
-**Input:** the user's argument: an idea, or an issue number to plan from. With none, follow
-[references/backlog.md](references/backlog.md) to choose one, then continue here.
+**Input:** the user's argument (an idea, or an issue number to plan from), else what the conversation has been
+discussing. Ask what to plan only when there is neither.
 
 ## 1. Set up
 
