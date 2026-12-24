@@ -11,7 +11,11 @@ The factory starts open issues labeled `fact:ready`, so the body and labels are 
 - One `type:feature`, `type:bug`, `type:chore` or `type:incident`, and one `complexity:trivial`, `complexity:standard`
   or `complexity:complex`, on anything that runs.
 - `type:epic`: parents that hold a plan. For people; fact ignores it.
-- Optional `priority:urgent`, `high`, `medium`, `low`. None means medium.
+- Optional `priority:urgent`, `high`, `medium`, `low`. None means medium. The factory orders each issue by its own
+  label alone: a priority never passes to sub-issues or blockers.
+  - Give a sub-issue its parent's priority, unless the user says otherwise.
+  - When an issue is `high` or `urgent` and waits on open issues of a lower priority, name them and offer to raise them
+    to the same level. Raise them only once the user agrees: otherwise they run in their own turn and the issue waits.
 
 ## Body
 

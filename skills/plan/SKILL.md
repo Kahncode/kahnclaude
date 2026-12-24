@@ -39,7 +39,7 @@ Done when: the user says the design is agreed and `docs/` in the worktree says a
 
 Propose the tasks in the conversation before creating any: title, `type:*`, `complexity:*`, optional `priority:*`,
 what it builds, what to read first and what blocks it. Size and split by `references/issues.md`. Show the longest
-chain.
+chain. When a `high` or `urgent` task waits on lower ones, offer to raise those too.
 
 List every step only a person can take as its own human task (`references/issues.md`), with what it blocks or what
 blocks it, or say there is none. No other task's text may ask a person to do something.
