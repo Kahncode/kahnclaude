@@ -29,6 +29,13 @@ Sections in this order:
   mockup; a master mockup is kept, and the tasks keep it in step with what they build.
 - `## Out of scope`
 - `## Acceptance criteria`: a `- [ ]` list, each item confirmable by a test, a `file:line` or a command.
+  - The reviewer confirms each one from the change itself, a green CI run or one quick command. A criterion nobody can
+    confirm that way is marked not met and holds the PR for a person.
+  - Never ask for repeated or loaded runs ("passes 10 times in a row", "20 out of 20 with the CPUs busy"): the result
+    depends on the machine, CI runs the suite once, and no number of passes proves a race is gone. For a flaky or
+    timing-dependent test, ask for the cause and its removal: "the PR names the cause", "the test passes with the
+    handler's answer delayed by 400 ms", "the clock is fixed". Repeating a test to reproduce the failure belongs in
+    `## Do`.
 
 The body is the spec of the task: until a run starts on it, edit it when the plan changes, rather than commenting.
 
