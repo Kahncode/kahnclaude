@@ -1,12 +1,15 @@
 # KahnClaude
 
-> A personal skill pack for coding agents: workflow skills, safety hooks and AGENTS.md templates. Built as a Claude Code plugin first; Codex, Copilot, Gemini CLI and anything supported by skills.sh install the same skills.
+> A personal skill pack for coding agents: workflow skills, safety hooks and AGENTS.md templates. Built as a Claude Code
+> plugin first; Codex, Copilot, Gemini CLI and anything supported by skills.sh install the same skills.
 
 ---
 
 ## What Is This?
 
-KahnClaude is a **plugin**, not a project scaffold. Once installed, every project gets structured workflows (commit, PR, issue trackers, review, tests, docs), a write guard and desktop notifications, plus `/kahnclaude:init` to generate a tailored `AGENTS.md`.
+KahnClaude is a **plugin**, not a project scaffold. Once installed, every project gets structured workflows (commit, PR,
+issue trackers, review, tests, docs), a write guard and desktop notifications, plus `/kahnclaude:init` to generate a
+tailored `AGENTS.md`.
 
 Nothing is copied into your projects, so there is nothing to update per project.
 
@@ -25,11 +28,14 @@ Three steps: the plugin, then the global rules once per machine, then optionally
 
 On Claude Code 2.1.275 or later, one line does both: `/plugin install kahnclaude --marketplace Kahncode/kahnclaude`.
 
-This installs straight from this GitHub repository: `.claude-plugin/marketplace.json` makes the repo its own one-plugin catalog. It is not listed in any public marketplace.
+This installs straight from this GitHub repository: `.claude-plugin/marketplace.json` makes the repo its own one-plugin
+catalog. It is not listed in any public marketplace.
 
-Install at **user scope** (the default) so every project gets it. This brings all skills and both hooks; nothing else is needed for them to work.
+Install at **user scope** (the default) so every project gets it. This brings all skills and both hooks; nothing else is
+needed for them to work.
 
-**Updating:** `/plugin marketplace update kahnclaude`, or turn on auto-update for the `kahnclaude` marketplace in `/plugin`. Every commit to `main` is a new version.
+**Updating:** `/plugin marketplace update kahnclaude`, or turn on auto-update for the `kahnclaude` marketplace in
+`/plugin`. Every commit to `main` is a new version.
 
 ### 2. Install the global rules (once per machine)
 
@@ -37,7 +43,9 @@ Install at **user scope** (the default) so every project gets it. This brings al
 /kahnclaude:setup-claude-user
 ```
 
-A plugin cannot ship permissions, a status line or instruction files, so this skill writes them into `~/.claude/` for you. It shows what you already have, lets you pick each part, backs up `settings.json` first and only adds what is missing:
+A plugin cannot ship permissions, a status line or instruction files, so this skill writes them into `~/.claude/` for
+you. It shows what you already have, lets you pick each part, backs up `settings.json` first and only adds what is
+missing:
 
 | Part                  | Written to                                      | What it does                                                                                  |
 | --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -56,17 +64,25 @@ Run it again any time: it is idempotent.
 /kahnclaude:document       # build docs/as-built/ so the agent knows the codebase
 ```
 
-`setup-claude-project` can also add the KahnClaude marketplace to the project's `.claude/settings.json`, so teammates are offered the plugin when they open the repo. New projects: `/kahnclaude:new-project <astro|nextjs|fastapi> <path>` scaffolds the project and runs `init`; run `setup-claude-project` afterwards.
+`setup-claude-project` can also add the KahnClaude marketplace to the project's `.claude/settings.json`, so teammates
+are offered the plugin when they open the repo. New projects: `/kahnclaude:new-project <astro|nextjs|fastapi> <path>`
+scaffolds the project and runs `init`; run `setup-claude-project` afterwards.
 
 ### Coming from a copy-based install
 
-If a project was set up with the old `/kc-install` (it has `.agents/.kahnclaude` or `.claude/.kahnclaude`), install the plugin, then run `/kahnclaude:setup-claude-user` once and `/kahnclaude:setup-claude-project` in each such project. They detect the old install and remove the copied skills, agents, hooks and their settings wiring, asking before deleting anything you modified. To keep a modification, send it upstream first with `/kahnclaude:contribute`.
+If a project was set up with the old `/kc-install` (it has `.agents/.kahnclaude` or `.claude/.kahnclaude`), install the
+plugin, then run `/kahnclaude:setup-claude-user` once and `/kahnclaude:setup-claude-project` in each such project. They
+detect the old install and remove the copied skills, agents, hooks and their settings wiring, asking before deleting
+anything you modified. To keep a modification, send it upstream first with `/kahnclaude:contribute`.
 
 ---
 
 ## Other Harnesses
 
-The skills are written to work in any harness that supports [Agent Skills](https://agentskills.io): skills call each other through the Skill tool by bare name, each skill folder is self-contained, and each carries Codex metadata (`agents/openai.yaml`). What stays Claude Code only: the hooks, the `setup-claude-*` skills, and `context: fork` (other harnesses run `review` and `document` inline).
+The skills are written to work in any harness that supports [Agent Skills](https://agentskills.io): skills call each
+other through the Skill tool by bare name, each skill folder is self-contained, and each carries Codex metadata
+(`agents/openai.yaml`). What stays Claude Code only: the hooks, the `setup-claude-*` skills, and `context: fork` (other
+harnesses run `review` and `document` inline).
 
 Install one way per harness; installing both a plugin and skills.sh copies gives every skill twice.
 
@@ -122,7 +138,8 @@ Re-run to update.
 npx skills@latest add Kahncode/kahnclaude -a <agent>   # omit -a to choose
 ```
 
-[skills.sh](https://skills.sh) copies editable skill folders into the project. Update with `npx skills@latest update`; re-run `add` to pick up new skills.
+[skills.sh](https://skills.sh) copies editable skill folders into the project. Update with `npx skills@latest update`;
+re-run `add` to pick up new skills.
 
 </details>
 
@@ -130,7 +147,8 @@ npx skills@latest add Kahncode/kahnclaude -a <agent>   # omit -a to choose
 
 ## Skills
 
-In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the same name, `/<name>` works too. Other harnesses use their own syntax for the same names.
+In Claude Code, invoked as `/kahnclaude:<name>`; when no other skill has the same name, `/<name>` works too. Other
+harnesses use their own syntax for the same names.
 
 ### Workflow
 
@@ -192,20 +210,25 @@ From [ECC](https://github.com/affaan-m/ECC) (MIT).
 
 ## No Agents
 
-The plugin ships skills and hooks only, so every skill works the same in Claude Code, Codex and Copilot. Skills that benefit from a clean context (`test`, `document`) set `context: fork`: Claude Code runs them in an isolated subagent and returns only the result; other harnesses run them inline.
+The plugin ships skills and hooks only, so every skill works the same in Claude Code, Codex and Copilot. Skills that
+benefit from a clean context (`test`, `document`) set `context: fork`: Claude Code runs them in an isolated subagent and
+returns only the result; other harnesses run them inline.
 
 ---
 
 ## Hooks and Permissions
 
-Safety comes from `permissions` deny rules, auto mode and the sandbox. Linting, formatting, secret scanning and branch policy belong to each project's own git hooks and CI.
+Safety comes from `permissions` deny rules, auto mode and the sandbox. Linting, formatting, secret scanning and branch
+policy belong to each project's own git hooks and CI.
 
 | Hook                       | Event        | Behavior                                                                                                                              |
 | -------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `block-write-outside-repo` | PreToolUse   | Asks before Edit/Write/NotebookEdit outside the project, `~/.claude/`, the temp dir or `permissions.additionalDirectories`, or into `.git/` |
 | `notify`                   | Notification | Desktop notification when Claude needs attention (Windows toast, macOS, Linux, WSL, bell fallback)                                     |
 
-`block-write-outside-repo` only sees the file tools: Bash redirections and `cp`/`mv` bypass it (the sandbox covers those). Directories added with `--add-dir` or `/add-dir` are invisible to hooks, so writes there still ask; put permanent ones in `permissions.additionalDirectories`.
+`block-write-outside-repo` only sees the file tools: Bash redirections and `cp`/`mv` bypass it (the sandbox covers
+those). Directories added with `--add-dir` or `/add-dir` are invisible to hooks, so writes there still ask; put
+permanent ones in `permissions.additionalDirectories`.
 
 ### Permissions
 
@@ -213,23 +236,33 @@ Plugins cannot ship permissions, so `setup-claude-user` and `setup-claude-projec
 
 - **`deny`** (holds in every mode, including auto and `bypassPermissions`):
   - Read: `.env` variants (`.env.example` stays readable; Write stays allowed so setup can create `.env`)
-  - Read and Edit: `secrets/` and `.secrets/` folders, `service-account*.json`, `.npmrc`, `.pypirc`, `.pgpass`, `.my.cnf`, `.git-credentials`, `.netrc`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, SSH private keys, `~/.ssh/`, `~/.aws/`, `~/.azure/`, `~/.config/gcloud/`, `~/.docker/config.json`
+  - Read and Edit: `secrets/` and `.secrets/` folders, `service-account*.json`, `.npmrc`, `.pypirc`, `.pgpass`,
+    `.my.cnf`, `.git-credentials`, `.netrc`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, SSH private
+    keys, `~/.ssh/`, `~/.aws/`, `~/.azure/`, `~/.config/gcloud/`, `~/.docker/config.json`
   - Bash: `rm -rf` on `/`, `~` or `$HOME`, as a backstop for `bypassPermissions`
-- **`allow`**: only routine writes (`git add`, `git commit`, `git tag`, `mkdir`) and Context7. Read-only commands never prompt anyway.
+- **`allow`**: only routine writes (`git add`, `git commit`, `git tag`, `mkdir`) and Context7. Read-only commands never
+  prompt anyway.
 - **No `ask` rules**: they force a prompt in every mode, including auto.
-- **No filesystem MCP**: MCP tools are not covered by `Read`/`Edit` deny rules; use `--add-dir` or `additionalDirectories`.
+- **No filesystem MCP**: MCP tools are not covered by `Read`/`Edit` deny rules; use `--add-dir` or
+  `additionalDirectories`.
 
-Read deny rules also apply to Bash commands Claude Code can analyze (`cat`, `head`, `sed`, redirections), not to `grep -r` over a folder or scripts that open files themselves. For OS-level enforcement, enable the sandbox (`/sandbox`); it merges these deny rules into its filesystem policy.
+Read deny rules also apply to Bash commands Claude Code can analyze (`cat`, `head`, `sed`, redirections), not to
+`grep -r` over a folder or scripts that open files themselves. For OS-level enforcement, enable the sandbox
+(`/sandbox`); it merges these deny rules into its filesystem policy.
 
 
 ---
 
 ## Templates and Stack Guides
 
-- **`AGENTS.md` template** (`skills/init/assets/AGENTS.md`): every section carries `<!-- GUIDE -->` comments; `init` fills it from detection and a short interview and keeps it under 300 lines.
-- **Stack guides** (`skills/init/tech-stacks/`): Unreal, Astro, Next.js, FastAPI. Detection rules and guided questions for `init`.
-- **Stack templates** (`skills/new-project/references/`): Astro, Next.js, FastAPI. Init command, template repo and post-init steps for `new-project`.
-- **Global instructions** (`skills/setup-claude-user/assets/CLAUDE.md`): merged section by section into an existing `~/.claude/CLAUDE.md`; none is created.
+- **`AGENTS.md` template** (`skills/init/assets/AGENTS.md`): every section carries `<!-- GUIDE -->` comments; `init`
+  fills it from detection and a short interview and keeps it under 300 lines.
+- **Stack guides** (`skills/init/tech-stacks/`): Unreal, Astro, Next.js, FastAPI. Detection rules and guided questions
+  for `init`.
+- **Stack templates** (`skills/new-project/references/`): Astro, Next.js, FastAPI. Init command, template repo and
+  post-init steps for `new-project`.
+- **Global instructions** (`skills/setup-claude-user/assets/CLAUDE.md`): merged section by section into an existing
+  `~/.claude/CLAUDE.md`; none is created.
 
 ---
 
@@ -242,7 +275,9 @@ Add them globally with `claude mcp add --scope user ...` or per project with `cl
 | **Context7** | Version-specific library docs pulled at query time. Free tier is rate-limited; add an API key header (never committed) for heavy use | `claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp` |
 | **GitHub**   | Issues, PRs and code from any repo                                 | `claude mcp add-json github '{"type":"http","url":"https://api.githubcopilot.com/mcp","headers":{"Authorization":"Bearer YOUR_GITHUB_PAT"}}'` |
 
-Per project type: Playwright, Figma, Notion, Linear or Jira for web; Unreal Engine and Perforce MCPs for game dev; a PostgreSQL or SQLite MCP for data; Docker and cloud MCPs for DevOps. Catalogs: https://code.claude.com/docs/en/mcp, https://mcpservers.org/.
+Per project type: Playwright, Figma, Notion, Linear or Jira for web; Unreal Engine and Perforce MCPs for game dev; a
+PostgreSQL or SQLite MCP for data; Docker and cloud MCPs for DevOps. Catalogs: https://code.claude.com/docs/en/mcp,
+https://mcpservers.org/.
 
 ## Other Plugins
 
@@ -254,7 +289,8 @@ Per project type: Playwright, Figma, Notion, Linear or Jira for web; Unreal Engi
 
 ## Key Concepts
 
-- **Enforcement layers**, strongest first: `.gitignore`, then permissions and hooks (guaranteed to run), then `AGENTS.md` rules (suggestions the model can drop under context pressure).
+- **Enforcement layers**, strongest first: `.gitignore`, then permissions and hooks (guaranteed to run), then
+  `AGENTS.md` rules (suggestions the model can drop under context pressure).
 - **One task, one chat.** `/clear` between unrelated tasks.
 - **Plan first, code second** for anything non-trivial.
 - **AGENTS.md is team memory.** When the agent makes a mistake, add a rule; it is in git, so everyone benefits.
@@ -280,4 +316,6 @@ kahnclaude/
 
 ## Contributing
 
-From any project: `/kahnclaude:contribute` sends one change, or with no argument scans the project and offers everything worth upstreaming, as pull requests. In this repository, see [CONTRIBUTING.md](CONTRIBUTING.md); `/kc-import` (framework-only) pulls components from other repositories.
+From any project: `/kahnclaude:contribute` sends one change, or with no argument scans the project and offers everything
+worth upstreaming, as pull requests. In this repository, see [CONTRIBUTING.md](CONTRIBUTING.md); `/kc-import`
+(framework-only) pulls components from other repositories.

@@ -13,8 +13,10 @@ The user's argument describes what to create. If empty, ask.
 
 ## Step 1: Where does it go?
 
-- **This repository is KahnClaude** (`.claude-plugin/plugin.json` has `"name": "kahnclaude"`): create it in the plugin (table below, "KahnClaude" column).
-- **The user wants it in KahnClaude** ("for kahnclaude", "share it", "upstream"): tell the user to run `/kahnclaude:contribute` (it opens a PR against KahnClaude). Stop here.
+- **This repository is KahnClaude** (`.claude-plugin/plugin.json` has `"name": "kahnclaude"`): create it in the plugin
+  (table below, "KahnClaude" column).
+- **The user wants it in KahnClaude** ("for kahnclaude", "share it", "upstream"): tell the user to run
+  `/kahnclaude:contribute` (it opens a PR against KahnClaude). Stop here.
 - **Otherwise**: create it in the current project ("Project" column).
 
 | Type | Project | KahnClaude |
@@ -24,11 +26,14 @@ The user's argument describes what to create. If empty, ask.
 | Hook (Claude Code only) | `.claude/hooks/<name>.py`, wired in `.claude/settings.json` with `"$CLAUDE_PROJECT_DIR/.claude/hooks/<name>.py"` | `hooks/<name>.py`, wired in `hooks/hooks.json` with `"${CLAUDE_PLUGIN_ROOT}/hooks/<name>.py"` |
 | Framework skill (maintains KahnClaude itself) | — | `.claude/skills/kc-<name>/SKILL.md`, never shipped |
 
-If the type is unclear, ask. Prefer a skill: an agent only earns its place for context isolation (read-heavy work whose conclusion is all the caller needs) or a tool restriction, and a hook only for something permissions and the harness cannot do.
+If the type is unclear, ask. Prefer a skill: an agent only earns its place for context isolation (read-heavy work whose
+conclusion is all the caller needs) or a tool restriction, and a hook only for something permissions and the harness
+cannot do.
 
 ## Step 2: Check for overlap
 
-List the existing skills, agents and hooks at the chosen location, and the installed KahnClaude skills. If something similar exists, ask whether to extend it instead.
+List the existing skills, agents and hooks at the chosen location, and the installed KahnClaude skills. If something
+similar exists, ask whether to extend it instead.
 
 ## Step 3: Create the file
 
@@ -48,12 +53,16 @@ description: "<What it does and when to use it>"
 <Process, patterns, and expertise to apply>
 ```
 
-- `name` equals the folder name: lowercase letters, digits, hyphens. KahnClaude plugin skills have no prefix (Claude Code namespaces them as `/kahnclaude:<name>`); KahnClaude framework skills use `kc-`.
+- `name` equals the folder name: lowercase letters, digits, hyphens. KahnClaude plugin skills have no prefix (Claude
+  Code namespaces them as `/kahnclaude:<name>`); KahnClaude framework skills use `kc-`.
 - `description` ≤ 400 characters, specific enough to avoid false activations.
 - `disable-model-invocation: true` for skills with side effects or that only run when the user invokes them.
-- `context: fork` runs the skill in an isolated subagent in Claude Code: use it for read-heavy work whose conclusion is all the user needs, never for skills that ask questions.
-- `argument-hint`, `allowed-tools`, `context` and `$ARGUMENTS` are Claude Code extensions: the body must still make sense without them ("the user's argument, if any").
-- Bundled files (scripts, templates, references) live in the skill's folder and are referenced relative to it. No symlinks.
+- `context: fork` runs the skill in an isolated subagent in Claude Code: use it for read-heavy work whose conclusion is
+  all the user needs, never for skills that ask questions.
+- `argument-hint`, `allowed-tools`, `context` and `$ARGUMENTS` are Claude Code extensions: the body must still make
+  sense without them ("the user's argument, if any").
+- Bundled files (scripts, templates, references) live in the skill's folder and are referenced relative to it. No
+  symlinks.
 - Do not tell the agent to read `AGENTS.md`; harnesses load it automatically.
 
 ### Agent
@@ -71,14 +80,17 @@ tools: Read, Grep, Glob[, ...]
 <Core instructions: what the agent does, how it thinks, what it produces>
 ```
 
-- `description` ≤ 400 characters with "Use when..."; add "Use PROACTIVELY when ..." only for agents users would otherwise skip.
+- `description` ≤ 400 characters with "Use when..."; add "Use PROACTIVELY when ..." only for agents users would
+  otherwise skip.
 - Minimum tools: reviewers get `Read, Grep, Glob` only.
 
 ### Hook
 
-Python, stdlib only, type hints. Exit `0` to proceed (optionally with a JSON decision on stdout: `permissionDecision` `allow`/`deny`/`ask`), `2` to block with the reason on stderr. Never exit `1` to warn: Claude never sees it.
+Python, stdlib only, type hints. Exit `0` to proceed (optionally with a JSON decision on stdout: `permissionDecision`
+`allow`/`deny`/`ask`), `2` to block with the reason on stderr. Never exit `1` to warn: Claude never sees it.
 
 ## Step 4: Check and document
 
 1. `python3 -m py_compile` on any new Python file. In KahnClaude, also `claude plugin validate .`.
-2. In KahnClaude: add the component to `README.md`, and to `CONTRIBUTING.md` if it introduces a convention. In a project: mention it in `AGENTS.md` if other contributors should know about it.
+2. In KahnClaude: add the component to `README.md`, and to `CONTRIBUTING.md` if it introduces a convention. In a
+   project: mention it in `AGENTS.md` if other contributors should know about it.

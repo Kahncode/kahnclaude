@@ -1,10 +1,14 @@
 # A factory on this machine
 
-For a person who runs fact themselves (`fact dev`). A link to `localhost` or `127.0.0.1` is read from the API at `http://127.0.0.1:8000` with the `local-token` of its data folder (`~/.fact`, else `FACT_DATA_DIR` or `--data-dir`). For an issue URL, a run id or a task key, which name no factory, add `--api http://127.0.0.1:8000` or set `FACT_API_URL`.
+For a person who runs fact themselves (`fact dev`). A link to `localhost` or `127.0.0.1` is read from the API at
+`http://127.0.0.1:8000` with the `local-token` of its data folder (`~/.fact`, else `FACT_DATA_DIR` or `--data-dir`). For
+an issue URL, a run id or a task key, which name no factory, add `--api http://127.0.0.1:8000` or set `FACT_API_URL`.
 
-The script then also prints the warning and error lines the factory's processes logged for the run. When the API does not answer, the factory is not running: say so and read the files.
+The script then also prints the warning and error lines the factory's processes logged for the run. When the API does
+not answer, the factory is not running: say so and read the files.
 
-Still read only: never write to the data folder or its database, and never stop, restart or upgrade the factory. Those are the person's to do.
+Still read only: never write to the data folder or its database, and never stop, restart or upgrade the factory. Those
+are the person's to do.
 
 | What | Where |
 | --- | --- |

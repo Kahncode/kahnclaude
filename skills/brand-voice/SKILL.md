@@ -7,7 +7,8 @@ metadata:
 
 # Brand Voice
 
-Build a durable voice profile from real source material, then use that profile everywhere instead of re-deriving style from scratch or defaulting to generic AI copy.
+Build a durable voice profile from real source material, then use that profile everywhere instead of re-deriving style
+from scratch or defaulting to generic AI copy.
 
 ## When to Activate
 
@@ -48,9 +49,11 @@ Do not use generic platform exemplars as source material.
 
 ## Output Contract
 
-Produce a reusable `VOICE PROFILE` block that downstream skills can consume directly. Use the schema in [references/voice-profile-schema.md](references/voice-profile-schema.md).
+Produce a reusable `VOICE PROFILE` block that downstream skills can consume directly. Use the schema in
+[references/voice-profile-schema.md](references/voice-profile-schema.md).
 
-Keep the profile structured and short enough to reuse in session context. The point is not literary criticism. The point is operational reuse.
+Keep the profile structured and short enough to reuse in session context. The point is not literary criticism. The point
+is operational reuse.
 
 ## Hard Bans
 
@@ -74,5 +77,6 @@ Delete and rewrite any of these:
 
 ## Downstream Use
 
-Apply the profile when writing articles, launch posts, outreach, site and product copy. A project's `docs/brand/voice.md`
+Apply the profile when writing articles, launch posts, outreach, site and product copy. A project's
+`docs/brand/voice.md`
 is the profile to use when it exists.

@@ -19,10 +19,15 @@ $ARGUMENTS
 - Path → use directly
 - Empty → diagnose from session (see Phase 0)
 
-**KahnClaude plugin components** (`kahnclaude:<name>`, or a path under `~/.claude/plugins/`) are read-only here: the installed copy is replaced on every plugin update. Run Phases 0–2 against it, then:
+**KahnClaude plugin components** (`kahnclaude:<name>`, or a path under `~/.claude/plugins/`) are read-only here: the
+installed copy is replaced on every plugin update. Run Phases 0–2 against it, then:
 
-- If the current repository is the KahnClaude repository (`.claude-plugin/plugin.json` has `"name": "kahnclaude"`), apply the fix to `skills/<name>/` in it.
-- Otherwise do not edit it: tell the user to run `/kahnclaude:contribute` with this report; it opens a pull request against KahnClaude. For a fix only this project needs, offer a project-level copy instead: copy the skill to `.claude/skills/<name>/` (`.agents/skills/<name>/` outside Claude Code) and fix the copy. It is invoked as `/<name>`, next to the unchanged `/kahnclaude:<name>`; `/kahnclaude:contribute` can later send the fix back to KahnClaude.
+- If the current repository is the KahnClaude repository (`.claude-plugin/plugin.json` has `"name": "kahnclaude"`),
+  apply the fix to `skills/<name>/` in it.
+- Otherwise do not edit it: tell the user to run `/kahnclaude:contribute` with this report; it opens a pull request
+  against KahnClaude. For a fix only this project needs, offer a project-level copy instead: copy the skill to
+  `.claude/skills/<name>/` (`.agents/skills/<name>/` outside Claude Code) and fix the copy. It is invoked as `/<name>`,
+  next to the unchanged `/kahnclaude:<name>`; `/kahnclaude:contribute` can later send the fix back to KahnClaude.
 
 ## Phase 0: Session Diagnosis (no target given)
 

@@ -1,6 +1,7 @@
 # Tech Stack Guide: Astro
 
-Used by the `init` skill when an Astro project is detected. New projects are scaffolded by the `new-project` skill, which keeps its own create-project data.
+Used by the `init` skill when an Astro project is detected. New projects are scaffolded by the `new-project` skill,
+which keeps its own create-project data.
 
 ---
 
@@ -48,7 +49,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Auto-detection:** `@astrojs/*` integrations in `package.json`.
 
-**Instructions Mapping:** Tech Stack Details → `UI islands` row; Key Patterns (client directive conventions: prefer `client:visible`/`client:idle`).
+**Instructions Mapping:** Tech Stack Details → `UI islands` row; Key Patterns (client directive conventions: prefer
+`client:visible`/`client:idle`).
 
 ### 5. Styling
 

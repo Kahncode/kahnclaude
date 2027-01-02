@@ -27,11 +27,13 @@ Done when: `<root>` is on an up-to-date default branch, or you said why it stays
 
 ## 2. Dry run
 
-Run `python3 <this skill's folder>/scripts/worktree_cleanup.py --dry-run` from `<root>`. Then mark every `remove` line that may be in use:
+Run `python3 <this skill's folder>/scripts/worktree_cleanup.py --dry-run` from `<root>`. Then mark every `remove` line
+that may be in use:
 
 - the worktree this session runs in;
 - a worktree with activity in the last 24 hours (`git -C <path> reflog -1 --date=iso`, and the folder's
-  modification time): a session that just started has a clean worktree at the default branch, which the script calls done.
+  modification time): a session that just started has a clean worktree at the default branch, which the script calls
+  done.
 
 ## 3. Confirm and remove
 
@@ -45,7 +47,8 @@ removing anything marked in use.
 ## 4. Kept leftovers
 
 For each branch kept for "unique commits", check whether its content already landed through a squash merge: `git -C
-<root> diff origin/<default> <branch> -- $(git -C <root> diff --name-only origin/<default>...<branch>)` empty, or differing only
+<root> diff origin/<default> <branch> -- $(git -C <root> diff --name-only origin/<default>...<branch>)` empty, or
+differing only
 where the default branch moved on since. List those as safe to delete and delete them only when the user says so.
 
 Report: what was removed, what was kept and why, and where `<root>` stands.

@@ -60,7 +60,8 @@ Every new project must have:
 ### Quality Gates
 
 - No code file > 300 lines — split if larger
-- No Markdown line > 120 characters, no Markdown file > 36,000 characters — tables, code blocks and links may run longer;
+- No Markdown line > 120 characters, no Markdown file > 36,000 characters — tables, code blocks and links may run
+  longer;
   break only the lines you change
 - No function > 50 lines — extract helpers
 - Tests must pass before committing

@@ -105,7 +105,12 @@ parent or blockers exist, and neither holds a run that has already started. File
 
 ## Commands
 
-- Create: `gh issue create --title "..." --body-file <file> --label fact:planned --label type:feature --label complexity:standard`
+- Create:
+
+  ```bash
+  gh issue create --title "..." --body-file <file> --label fact:planned --label type:feature --label complexity:standard
+  ```
+
 - Human task: `gh issue create --title "..." --body-file <file> --label type:human --label fact:needs-human`
 - Sub-issue: `gh issue create --parent <parent> ...` or `gh issue edit <parent> --add-sub-issue <child>`
 - Ready, last, once its links exist: `gh issue edit <n> --remove-label fact:planned --add-label fact:ready`

@@ -22,14 +22,16 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Expected Answer:** Version number (e.g., "5.4", "5.3.2", "UE4.27")
 
-**Auto-detection:** The command attempts to read `.uproject` and extract `EngineAssociation` or `EngineVersion`. User can confirm or override.
+**Auto-detection:** The command attempts to read `.uproject` and extract `EngineAssociation` or `EngineVersion`. User
+can confirm or override.
 
 **Instructions Mapping:**
 
 - **Section:** Tech Stack Details → Row 1
   - Area: `Engine`
   - Choice: `Unreal Engine [version]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[auto-filled with project goals, e.g., "Latest stable with ray tracing support"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[auto-filled with project goals, e.g., "Latest stable with ray tracing support"]`
 
 **Rationale:** Version determines available features, plugin compatibility, and debugging toolchain.
 
@@ -48,9 +50,11 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Tech Stack Details
   - Area: `Source Control`
   - Choice: `[Git / Perforce / SVN]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Perforce for large binary assets and team coordination; enforces workspace rules"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[e.g., "Perforce for large binary assets and team coordination; enforces workspace rules"]`
 
-**Rationale:** Determines tooling and workflow instructions. If Perforce, Claude commands must adapt git-based workflows to Perforce equivalents.
+**Rationale:** Determines tooling and workflow instructions. If Perforce, Claude commands must adapt git-based workflows
+to Perforce equivalents.
 
 ---
 
@@ -58,7 +62,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Question:** What type of project is this, and is it single-player or multiplayer?
 
-**Expected Answer:** One of: `Single-Player Game`, `Multiplayer Game`, `Tool/Editor Plugin`, `VR Application`, `Mobile Game`, `Server-Side Tool` + clarify: `Single-Player` or `Multiplayer`
+**Expected Answer:** One of: `Single-Player Game`, `Multiplayer Game`, `Tool/Editor Plugin`, `VR Application`,
+`Mobile Game`, `Server-Side Tool` + clarify: `Single-Player` or `Multiplayer`
 
 **Instructions Mapping:**
 
@@ -67,15 +72,18 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Tech Stack Details
   - Area: `Project Type`
   - Choice: `[User Answer]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Multiplayer with dedicated server; requires replication graphs, network optimization, and rollback handling"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[e.g., "Multiplayer with dedicated server; requires replication graphs, network optimization, rollback handling"]`
 
-**Rationale:** Multiplayer shapes architecture (replication, networking, lag compensation). Single-player allows simpler event-driven logic.
+**Rationale:** Multiplayer shapes architecture (replication, networking, lag compensation). Single-player allows simpler
+event-driven logic.
 
 ---
 
 ### 4. Project Setup: Engine Association & Structure
 
-**Question:** How is your project structured relative to the engine? (Check `.uproject` location and `EngineAssociation`)
+**Question:** How is your project structured relative to the engine? (Check `.uproject` location and
+`EngineAssociation`)
 
 **Expected Answer:** One of:
 
@@ -104,10 +112,12 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Tech Stack Details
   - Area: `Project Setup`
   - Choice: `[Setup Type]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "In-Engine for tight integration; monorepo sync required"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[e.g., "In-Engine for tight integration; monorepo sync required"]`
   - If Local Path: `Engine Path: [path or env var]`
 
-**Rationale:** Project structure determines build pipeline, sync/pull strategy, CI/CD layout, and whether monorepo rules apply. Misidentifying this breaks workflows.
+**Rationale:** Project structure determines build pipeline, sync/pull strategy, CI/CD layout, and whether monorepo rules
+apply. Misidentifying this breaks workflows.
 
 ---
 
@@ -122,7 +132,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Tech Stack Details
   - Area: `Target Platforms`
   - Choice: `[Platforms listed by user]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "PC primary, PlayStation 5 stretch; requires platform-specific optimization and DRM"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[e.g., "PC primary, PlayStation 5 stretch; requires platform-specific optimization and DRM"]`
 
 **Rationale:** Platforms influence shader complexity, memory constraints, and input handling.
 
@@ -151,7 +162,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
     - Mixed (Modular Framework): "C++ provides reusable systems; Blueprint orchestrates high-level logic."
   - Add rule: `Logic Split: [User Answer]` with examples per chosen pattern
 
-**Rationale:** Determines where new code lives, code review focus, debuggability, and iteration speed. Mixed approaches require clear conventions to avoid bloat.
+**Rationale:** Determines where new code lives, code review focus, debuggability, and iteration speed. Mixed approaches
+require clear conventions to avoid bloat.
 
 ---
 
@@ -166,7 +178,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 - **Section:** Tech Stack Details
   - Area: `Key Plugins`
   - Choice: `[Plugins listed, or "None (engine features only)"]`
-  - Reason (ADR if it meets the bar, never in AGENTS.md): `[e.g., "Advanced Sessions for cross-platform networking; custom AI plugin for behavior trees"]`
+  - Reason (ADR if it meets the bar, never in AGENTS.md):
+    `[e.g., "Advanced Sessions for cross-platform networking; custom AI plugin for behavior trees"]`
 
 **Rationale:** Plugins affect performance, compatibility, and available APIs for new code.
 
@@ -213,7 +226,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 ### 10. Project-Specific Do's and Don'ts (Optional)
 
-**Question:** Any project-specific do's and don'ts for Claude? (e.g., "Never modify .uproject directly", "Always test on console before commit")
+**Question:** Any project-specific do's and don'ts for Claude? (e.g., "Never modify .uproject directly", "Always test on
+console before commit")
 
 **Expected Answer:** Bulleted list of project-specific conventions
 
@@ -231,7 +245,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 ## Generic Questions (If Not Pure Unreal)
 
-If the project also has a web UI, server backend, or other secondary tech, the generic question set (Name, Description, Stack Summary, Patterns, Rules, Ports) may also be asked to document the full architecture.
+If the project also has a web UI, server backend, or other secondary tech, the generic question set (Name, Description,
+Stack Summary, Patterns, Rules, Ports) may also be asked to document the full architecture.
 
 ---
 
@@ -239,5 +254,8 @@ If the project also has a web UI, server backend, or other secondary tech, the g
 
 - All questions are **optional**; user can skip any.
 - If a question cannot be auto-answered (e.g., "Key Plugins"), user sees: "\*\* Not detected. Skip or describe: `_____`"
-- **Perforce Consideration:** If the project uses Perforce instead of Git, the framework's git-based skills and hooks may need adaptation. Document the choice so Claude can adjust commands when needed (e.g., `p4 submit` instead of `git push`).
-- **Engine-Source Projects:** If the project modifies engine source, document which subsystems are patched and why. This affects build pipelines, merge strategies, and compatibility tracking.
+- **Perforce Consideration:** If the project uses Perforce instead of Git, the framework's git-based skills and hooks
+  may need adaptation. Document the choice so Claude can adjust commands when needed (e.g., `p4 submit` instead of
+  `git push`).
+- **Engine-Source Projects:** If the project modifies engine source, document which subsystems are patched and why. This
+  affects build pipelines, merge strategies, and compatibility tracking.

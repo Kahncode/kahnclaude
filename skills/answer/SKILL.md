@@ -30,7 +30,8 @@ Use the minimum sources needed. Prefer faster/cheaper sources first.
 
 Check whether the active file (visible in the conversation or IDE context) is relevant to the question:
 
-- **File-relevant question** (mentions the current language, a library used in the file, or asks about behavior in context): read and include the full file as context
+- **File-relevant question** (mentions the current language, a library used in the file, or asks about behavior in
+  context): read and include the full file as context
 - **Unrelated question**: only note the file name and language as ambient context; don't dump the full content
 
 If file relevance is unclear and including it might help, ask: *"Should I look at your current file for context?"*

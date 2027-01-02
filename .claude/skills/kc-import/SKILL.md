@@ -34,7 +34,8 @@ Before touching the source repo, record what KahnClaude already has.
 This is the baseline for duplicate detection throughout the plan.
 
 Scan and record:
-- `skills/*/SKILL.md` (plugin) and `.claude/skills/*/SKILL.md` (framework `kc-` skills) — name, description, what it does (slash commands are skills)
+- `skills/*/SKILL.md` (plugin) and `.claude/skills/*/SKILL.md` (framework `kc-` skills) — name, description, what it
+  does (slash commands are skills)
 - `hooks/*.py` and `@hooks/hooks.json` — event, matcher, behavior
 - `@skills/init/assets/AGENTS.md` and `@skills/setup-claude-user/assets/CLAUDE.md` — existing rules and patterns
 
@@ -53,7 +54,8 @@ differently from KahnClaude or may not use Claude Code at all in a conventional 
 **Broad scan first** — all operations rooted at `<source-repo-path>`:
 
 1. List all files in `<source-repo-path>/` (root only, not recursive)
-2. If `<source-repo-path>/.claude/`, `.agents/`, `.opencode/`, `.pi/` or `.codex/` exist, list their full contents recursively (older Claude-only repos keep slash commands in `.claude/commands/`; treat them as skills)
+2. If `<source-repo-path>/.claude/`, `.agents/`, `.opencode/`, `.pi/` or `.codex/` exist, list their full contents
+   recursively (older Claude-only repos keep slash commands in `.claude/commands/`; treat them as skills)
 3. Search for `AGENTS.md` and `CLAUDE.md` files at any depth under `<source-repo-path>/`
 4. Search for `CLAUDE.local.md`, `settings.json` inside `.claude/`, or similar config files
 5. Scan for Markdown files anywhere under `<source-repo-path>/` that might be commands,
@@ -220,7 +222,8 @@ If the user requests modifications: apply them, re-show, re-ask.
 
 **Skills (including former slash commands)**
 - YAML frontmatter: `name` (lowercase, hyphens, equals the folder name; no `:`), `description`
-- Target: `skills/<name>/SKILL.md` (plugin, also add it to the `skills` array of `@.claude-plugin/plugin.json`), or `.claude/skills/kc-<name>/SKILL.md` for a skill that manages KahnClaude itself (never shipped)
+- Target: `skills/<name>/SKILL.md` (plugin, also add it to the `skills` array of `@.claude-plugin/plugin.json`), or
+  `.claude/skills/kc-<name>/SKILL.md` for a skill that manages KahnClaude itself (never shipped)
 - Bundled files stay inside the skill folder; no symlinks
 - Add `disable-model-invocation: true` for user-invoked workflows with side effects
 - Prompt in imperative form
@@ -229,18 +232,23 @@ If the user requests modifications: apply them, re-show, re-ask.
 - Claude-only frontmatter (`allowed-tools`, `argument-hint`) may stay but must not be required to understand the body
 
 **Agents**
-- KahnClaude ships no agents: convert an agent into a skill (`skills/<name>/SKILL.md`) whose body is the agent's instructions
-- Add `context: fork` when the work is read-heavy and only its conclusion matters (Claude Code runs it in a subagent; other harnesses run it inline); never for skills that must ask the user questions
+- KahnClaude ships no agents: convert an agent into a skill (`skills/<name>/SKILL.md`) whose body is the agent's
+  instructions
+- Add `context: fork` when the work is read-heavy and only its conclusion matters (Claude Code runs it in a subagent;
+  other harnesses run it inline); never for skills that must ask the user questions
 - Persona agents ("expert in X") become skills holding the conventions, or are skipped if they hold none
 
 **Hooks**
 - Always written in Python — rewrite from any other language without exception
-- Skip hooks that duplicate native features (permission rules, notifications) or project tooling (lint, format, secret scan, branch policy); suggest a `permissions` rule instead where one fits
+- Skip hooks that duplicate native features (permission rules, notifications) or project tooling (lint, format, secret
+  scan, branch policy); suggest a `permissions` rule instead where one fits
 - Naming: kebab-case; `block-` prefix when it denies or asks
-- Exit codes: 0 = proceed (JSON decision on stdout to deny/ask), 2 = block with reason on stderr; never 1 to warn (Claude never sees it)
+- Exit codes: 0 = proceed (JSON decision on stdout to deny/ask), 2 = block with reason on stderr; never 1 to warn
+  (Claude never sees it)
 - Target: `hooks/<name>.py`
 - Follow the hook template from CONTRIBUTING.md exactly
-- After writing: wire in `@hooks/hooks.json` with `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/<name>.py"`, then syntax-check immediately
+- After writing: wire in `@hooks/hooks.json` with `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/<name>.py"`, then syntax-check
+  immediately
 
 **Merge actions**
 - Read the existing KahnClaude file first

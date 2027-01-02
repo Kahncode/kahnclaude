@@ -1,6 +1,7 @@
 # Tech Stack Guide: Next.js
 
-Used by the `init` skill when a Next.js project is detected. New projects are scaffolded by the `new-project` skill, which keeps its own create-project data.
+Used by the `init` skill when a Next.js project is detected. New projects are scaffolded by the `new-project` skill,
+which keeps its own create-project data.
 
 ---
 
@@ -30,7 +31,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Auto-detection:** `app/` vs `pages/` (or under `src/`); `next` version in `package.json`.
 
-**Instructions Mapping:** Tech Stack Details → `Router` row; Project-Specific Rules (server vs client component rules, `"use client"` boundaries).
+**Instructions Mapping:** Tech Stack Details → `Router` row; Project-Specific Rules (server vs client component rules,
+`"use client"` boundaries).
 
 ### 3. Data & Backend
 
@@ -38,7 +40,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Auto-detection:** `prisma/`, `drizzle.config.*`, `@supabase/*`, ORM dependencies.
 
-**Instructions Mapping:** Tech Stack Details → `Database` row; Key Patterns (where queries live, server actions vs route handlers).
+**Instructions Mapping:** Tech Stack Details → `Database` row; Key Patterns (where queries live, server actions vs route
+handlers).
 
 ### 4. Authentication
 
@@ -46,7 +49,8 @@ When detected, this guide is loaded and the user is asked all questions below (o
 
 **Auto-detection:** `next-auth`, `@clerk/*`, `@supabase/ssr` in dependencies.
 
-**Instructions Mapping:** Tech Stack Details → `Auth` row; Project-Specific Rules (protect routes in middleware/proxy and server actions).
+**Instructions Mapping:** Tech Stack Details → `Auth` row; Project-Specific Rules (protect routes in middleware/proxy
+and server actions).
 
 ### 5. Styling & UI
 

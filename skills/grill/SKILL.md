@@ -12,9 +12,11 @@ Question the user until you both hold the same design, and write it down as you 
 
 ## 1. Read before asking
 
-Read what the idea touches: `docs/` (`docs/spec/` is the design and why it was chosen, `docs/as-built/` what the code does,
+Read what the idea touches: `docs/` (`docs/spec/` is the design and why it was chosen, `docs/as-built/` what the code
+does,
 `docs/brand/` and `docs/design/` identity and UI rules,
-`docs/research/` findings, `docs/adr/` decisions already made), then the code it affects. With no docs, work from the code, the project
+`docs/research/` findings, `docs/adr/` decisions already made), then the code it affects. With no docs, work from the
+code, the project
 instructions and what the user says.
 
 Looking up facts is your job: never ask what the docs, the code or a search can answer. Delegate a long lookup to a
@@ -35,7 +37,8 @@ While asking:
 - Compare what the user says with the code, and surface contradictions.
 - A step only a person can take (an account, a secret, a setting in another service): name it, say what needs it and
   when, and keep it in the final report, so planning files it as a task.
-- A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR 2026-03-14 (event-sourced
+- A choice that contradicts an ADR or a recorded reason: say so before going on ("Contradicts ADR 2026-03-14
+  (event-sourced
   orders), worth reopening because ..."). Only the user reopens it.
 
 ## 3. Record

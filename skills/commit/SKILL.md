@@ -18,8 +18,11 @@ argument-hint: [optional commit message override]
 
 Run `git diff --cached --name-only` to check what is staged.
 
-- **If nothing is staged:** Tell the user: "Nothing is staged. Stage the files you want to commit with `git add <files>` and re-run `/commit`." Then **stop immediately** — do not proceed.
-- **If files are staged:** Commit ONLY those files. **Never run `git add` on any file that was not already staged before `/commit` was invoked** — even if other dirty or untracked files appear in context. Unstaged files are the user's responsibility to stage explicitly.
+- **If nothing is staged:** Tell the user: "Nothing is staged. Stage the files you want to commit with `git add <files>`
+  and re-run `/commit`." Then **stop immediately** — do not proceed.
+- **If files are staged:** Commit ONLY those files. **Never run `git add` on any file that was not already staged before
+  `/commit` was invoked** — even if other dirty or untracked files appear in context. Unstaged files are the user's
+  responsibility to stage explicitly.
 
 ## Step 1 — Safety Checks
 
@@ -49,19 +52,26 @@ diff, unless the argument already holds one.
 
 ### If no message provided
 
-Generate an appropriate message based on **only the staged changes** (use `git diff --cached` to analyze what will be committed).
+Generate an appropriate message based on **only the staged changes** (use `git diff --cached` to analyze what will be
+committed).
 
 ### Pre-commit hook failures
 
-Before the first commit attempt, record the staged files (`git diff --cached --name-only`) and the files with unstaged changes (`git diff --name-only`).
+Before the first commit attempt, record the staged files (`git diff --cached --name-only`) and the files with unstaged
+changes (`git diff --name-only`).
 
 If the commit fails because of git hooks:
 
-1. **Auto-fixes only** (formatters or fixers rewrote files and nothing else failed): re-stage the rewritten files that were in the recorded staged set **and** had no unstaged changes before the attempt (re-adding a partially staged file would pull in hunks the user did not stage). Retry the commit **once**. This is the only case where `/commit` runs `git add`.
-2. **Anything else** (lint or type errors, secret scan findings, a rewritten file that was partially staged, or the retry failed again):
+1. **Auto-fixes only** (formatters or fixers rewrote files and nothing else failed): re-stage the rewritten files that
+   were in the recorded staged set **and** had no unstaged changes before the attempt (re-adding a partially staged file
+   would pull in hunks the user did not stage). Retry the commit **once**. This is the only case where `/commit` runs
+   `git add`.
+2. **Anything else** (lint or type errors, secret scan findings, a rewritten file that was partially staged, or the
+   retry failed again):
    - Diagnose each failure and fix the affected files, except secret findings: never edit around those, report them
    - **Do NOT stage the fixes**
-   - **Stop** and report which hooks failed, what was fixed and which files changed; ask the user to review, stage and re-run `/commit`
+   - **Stop** and report which hooks failed, what was fixed and which files changed; ask the user to review, stage and
+     re-run `/commit`
 
 In an unattended session (nobody can answer), fix the failures, stage the fixes and commit again instead of stopping;
 secret findings still stop it.
