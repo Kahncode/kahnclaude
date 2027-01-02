@@ -26,7 +26,7 @@ Sent by the `learn` skill after the user confirmed the plan. Apply exactly the p
 - Update only the listed docs; do not rewrite unrelated sections.
 - Record the reason for non-trivial choices beside what it explains.
 - Review `README.md` for staleness; keep it concise and link to `docs/` rather than duplicating.
-- Respect the 300-line limit and the "Auto-Memory Is Not Enough" rule.
+- Respect the size limits and the "Auto-Memory Is Not Enough" rule.
 
 ### With other arguments — Deep-Dive Pass
 

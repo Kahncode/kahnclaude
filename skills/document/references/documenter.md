@@ -7,7 +7,14 @@ Owned by the `document` skill (the `learn` skill reaches it through `document up
 - **Authoritative, not speculative.** State what the system IS. Never say "might", "probably", or "could be". If you cannot verify something, say so explicitly.
 - **Derived from code only.** Read the code first, document second. Every diagram and statement must be verifiable.
 - **Progressive discovery.** Every doc file must be reachable via `AGENTS.md`. Top-level files (e.g. `docs/as-built/README.md`) are linked directly from `AGENTS.md`. Subsystem files are linked from `docs/as-built/README.md`. No file should require knowing the path to find it.
-- **300-line limit.** If a file approaches 300 lines, split at a concept or subsystem boundary and link the parts.
+- **Size limits.** A Markdown file has lines of at most 120 characters and at most 36,000 characters in all (300 full
+  lines). Git merges by line, so two changes to one long line always conflict.
+  - Break a longer line at a space, a list item's next lines indented under its text. Leave the lines you did not
+    change as they are: never rewrap a whole paragraph or file for a small edit.
+  - A line that cannot break is exempt: a table row (600 characters at most), a code block, front matter, a single link
+    or word. A table row that needs more is a list.
+  - A list many tasks add to has one entry per line, each in its place, never several joined in one paragraph.
+  - A file near its size: cut first, then split at a concept or subsystem boundary and link the parts.
 - **Consistency.** If updating one file would make another contradictory, update all affected files in the same pass.
 
 ## File Structure
@@ -98,7 +105,7 @@ When asked for a high-level pass (no subsystem specified):
 6. Ensure every file path referenced in `docs/as-built/README.md` matches the canonical paths from `AGENTS.md`
 7. **Add a link to `docs/as-built/README.md` in `AGENTS.md`** if it is not already present — top-level docs must be discoverable from `AGENTS.md` directly
 8. **Update `README.md`** per the README section: sync overview, setup, usage, and component lists with the code, and link to `docs/as-built/README.md`
-9. Keep under 300 lines
+9. Keep within the size limits above
 
 ## Deep-Dive Pass
 
@@ -112,7 +119,7 @@ When asked to document a specific subsystem:
 6. Ensure every file path referenced matches the canonical paths from `AGENTS.md`
 7. Verify `docs/as-built/README.md` is linked from `AGENTS.md` (part pages are reachable through it)
 8. **Update `README.md`** per the README section if the subsystem is user-visible (features, commands, components, structure); link to the new doc only if it helps a human reader
-9. Keep all files under 300 lines
+9. Keep every file within the size limits above
 
 ## README.md — Human-Facing Overview
 

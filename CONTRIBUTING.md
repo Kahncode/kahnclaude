@@ -44,7 +44,8 @@ Use GitHub Issues. Include:
 ## Code Style
 
 - Python strict typing for all hook scripts. NO BASH OR DOS.
-- No file > 300 lines, no function > 50 lines
+- No code file > 300 lines, no function > 50 lines
+- No Markdown line > 120 characters, no Markdown file > 36,000 characters (exemptions in `AGENTS.md`)
 - Hooks use stdlib only unless dependency is clearly documented
 - Run `/code-review` before committing
 - Use `@path/to/file` syntax for absolute file path references in `.md` files (e.g. `@src/main.py`); relative or fuzzy references (e.g. `file.ext`) are fine as-is

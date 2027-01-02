@@ -80,7 +80,8 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 - Skill `name` must equal its folder name (lowercase, digits, hyphens; no `:`)
 - Keep skill prompts actionable and specific
 - No emojis unless the user explicitly requested them
-- No file > 300 lines
+- Lines of at most 120 characters, files of at most 36,000. Exempt: table rows (600 at most), code blocks, front matter,
+  a single link or word. Break only the lines you change
 - `description` fields must not exceed 400 characters
 - Use `@path/to/file` syntax for absolute file path references in `.md` files (e.g. `@src/main.py`, `@.claude/settings.json`); relative or fuzzy references (e.g. `file.ext`, `skills/`) are fine as-is
 - The plugin ships no agents, so every skill works in every harness. For context isolation, give a skill `context: fork` (Claude Code runs it in a subagent, other harnesses inline); never on a skill that must ask the user questions

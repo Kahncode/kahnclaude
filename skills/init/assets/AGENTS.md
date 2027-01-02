@@ -214,7 +214,9 @@ Always include this unless the project uses automated deployment with explicit g
 Format: Limits on code size, test coverage, or other metrics
 Examples: file/function size limits, test pass requirements, linter rules -->
 
-- No file > 300 lines (split if larger)
+- No code file > 300 lines (split if larger)
+- No Markdown line > 120 characters, no Markdown file > 36,000 characters (tables, code blocks and links may run longer;
+  break only the lines you change)
 - No function > 50 lines (extract helpers)
 - All tests must pass before committing
 
