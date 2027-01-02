@@ -136,5 +136,12 @@ This repo primarily contains Markdown and Python. Follow these conventions:
 - Keep commits focused: one logical change per commit
 - Run `python3 -m py_compile hooks/*.py skills/*/scripts/*.py skills/*/assets/*.py` and `claude plugin validate .`
   before committing
+- CI checks the Markdown limits (`.github/workflows/markdown.yml`). Run the check before committing; `--fix` breaks long
+  lines and reports what is left to fix by hand:
+
+  ```sh
+  uvx --python 3.15 --from "fact-sdk @ git+https://github.com/Kahncode/fact@main#subdirectory=sdk" fact-markdown --fix
+  ```
+
 - `npx skills@latest add . --list` shows what skills.sh would install (should list the plugin skills only)
 - Run `claude --plugin-dir .` to test this checkout as the plugin
