@@ -29,8 +29,8 @@ Done when: every file is listed with its content and its inbound references.
 - **Truth**: compare claims about current behaviour, paths and commands with the code. The code wins for `as-built/`.
   A difference between spec and code is not an error: the spec is the target.
 - **Duplication and contradiction**: two places saying the same or opposite things.
-- **Length**: every file over 300 lines, and every file that pads, repeats itself or narrates what the code shows. Cut
-  first, split only what is still too long.
+- **Length**: every Markdown file over 36,000 characters or with lines over 120, and every file that pads, repeats
+  itself or narrates what the code shows. Cut first, split only what is still too long.
 - **AGENTS.md**: a part stays only if an agent needs it in most sessions and cannot see it from the code. Move the rest
   to `docs/` (behaviour to `spec/`, how it works to `as-built/`, procedures to `guides/`) and leave a one-line pointer
   saying when to read it. Flag wrong or repeated rules, and hard rules an agent only finds by opening another file.
@@ -54,5 +54,5 @@ facts, never drop them: delete only what is duplicated, obsolete against the cod
 ## 5. Verify
 
 Every relative link and referenced path resolves (check them with a script), every heading removed has a new home or an
-approved reason, each file is under 300 lines, and each doc is reachable from `AGENTS.md`. Report what moved, what was
-deleted and why, and what is still unsettled. Do not push.
+approved reason, each file is within 36,000 characters and 120 a line, and each doc is reachable from `AGENTS.md`.
+Report what moved, what was deleted and why, and what is still unsettled. Do not push.
